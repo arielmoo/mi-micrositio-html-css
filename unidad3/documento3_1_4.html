@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación 3.1.4: Fundamentos de la Web y HTTP | Células Plenum</title>
+    <meta name="description" content="Documento que aborda los fundamentos de la web, arquitectura cliente-servidor, protocolo HTTP, sockets y renderizado de páginas web.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    </head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <header class="container-fluid bg-light p-3 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-success">UNIDAD 3: Frontend y Desarrollo Web</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 3.1: Protocolo HTTP</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad2/unidad2.html">UNIDAD 2</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../unidad3/unidad3.html">UNIDAD 3</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5 ">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">
+                📘 Documentación 3.1.4 - Fundamentos de la Web y Protocolo HTTP
+            </h3>
+
+            <div class="row g-4 document-content p-4  bg-white rounded">
+                
+                <aside class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 90px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido de la Página</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#arquitectura-cliente-servidor">1. Arquitectura Cliente-Servidor</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#protocolo-http">2. Protocolo HTTP</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#que-es-un-socket">3. ¿Qué es un Socket?</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#renderizado-web">4. Renderizado de una Página Web</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion6">3. Descargar el documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                
+                <section class="col-lg-9">
+
+                    <div class="document-content p-4 shadow-lg bg-white rounded">
+                    <p class="lead text-secondary">
+                        Este documento aborda los fundamentos esenciales de la Web, incluyendo la arquitectura cliente-servidor, el funcionamiento del protocolo HTTP, los sockets y el proceso de renderizado.
+                    </p>
+
+                    <h4 class="mt-5 mb-3 text-success" id="arquitectura-cliente-servidor">1. La Arquitectura Cliente-Servidor</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-primary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">CLIENTE (Demandante)</h5>
+                                    <p class="card-text">Es el programa que demanda recursos o servicios.</p>
+                                    <p class="card-text"><small class="text-muted">El ejemplo más común es el navegador web (como Chrome o Safari), pero también puede ser una aplicación móvil o cualquier dispositivo conectado a la red que inicia una solicitud.</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-secondary">SERVIDOR (Proveedor)</h5>
+                                    <p class="card-text">Es la entidad (software y hardware) que provee el recurso solicitado (como una página HTML, una imagen o datos).</p>
+                                    <p class="card-text"><small class="text-muted">El servidor siempre está listo para responder a las peticiones del cliente.</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-5 mb-3 text-success" id="protocolo-http">2. Protocolo HTTP</h4>
+                    <p>Es el protocolo estándar que permite la comunicación entre clientes y servidores web para recuperar recursos como páginas web. Funciona en un modelo de **solicitud-respuesta**.</p>
+
+                    <h5 class="mt-4">Métodos principales (Verbos):</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>GET:</strong> Obtener recursos</li>
+                        <li class="list-group-item"><strong>POST:</strong> Enviar datos</li>
+                        <li class="list-group-item"><strong>PUT:</strong> Cambiar el recurso</li>
+                        <li class="list-group-item"><strong>DELETE:</strong> Eliminar recursos</li>
+                    </ul>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">La Petición (Request)</h5>
+                            <p>Contiene el Verbo, el Recurso y la Versión en su primera línea.</p>
+                            <pre class="bg-dark text-white p-3 rounded">
+<code class="text-warning">GET</code> <code class="text-info">/index.html</code> <code class="text-success">HTTP/1.1</code> 
+Host: wikipedia.org
+Accept: text/html</pre>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="mb-3">La Respuesta (Response)</h5>
+                            <p>Contiene la Versión, el Código de respuesta y los Encabezados (Headers).</p>
+                            <pre class="bg-dark text-white p-3 rounded">
+<code class="text-success">HTTP/1.1</code> <code class="text-info">200 OK</code>
+Server: wikipedia.org
+Content-Type: text/html
+Content-Length: 2026
+
+&lt;html&gt;
+  ...
+&lt;/html&gt;</pre>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4">Códigos de estado:</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>1xx:</strong> Para información</li>
+                        <li class="list-group-item"><strong>2xx:</strong> Para respuestas de éxito</li>
+                        <li class="list-group-item"><strong>3xx:</strong> Para redirecciones</li>
+                        <li class="list-group-item"><strong>4xx:</strong> Para errores del cliente (solicitud incorrecta)</li>
+                        <li class="list-group-item"><strong>5xx:</strong> Para errores del servidor (respuesta no válida)</li>
+                    </ul>
+
+                    <h4 class="mt-5 mb-3 text-success" id="que-es-un-socket">3. ¿Qué es un Socket?</h4>
+                    <p>Para que la petición llegue al software correcto, se necesitan dos identificadores en la red:</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><strong>La Dirección IP:</strong> Identifica la máquina o el servidor.</li>
+                        <li class="list-group-item"><strong>El Puerto:</strong> Dentro de esa máquina (la IP), un puerto es un número que identifica el servicio específico. El servidor web escucha por defecto en el Puerto TCP <strong>80</strong> (o el <strong>443</strong> para HTTPS).</li>
+                    </ul>
+                    <div class="alert alert-info" role="alert">
+                        <p class="mb-0"><strong>Definición:</strong> Un socket es, ni más ni menos, que la combinación de una Dirección IP y un Puerto.</p>
+                        <p class="mb-0 text-muted small mt-2">Ejemplo: (192.168.1.5, 8000).</p>
+                    </div>
+                    
+                    <h4 class="mt-5 mb-3 text-success" id="renderizado-web">4. Renderizado de una Página Web</h4>
+                    <p>El navegador recibe el archivo HTML y sigue una secuencia de pasos para mostrar la página web al usuario:</p>
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 3.1 img1.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-100">
+                                </div>
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Parseo del HTML</div>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Descarga de recursos externos</div> (imágenes, fuentes, etc.)
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Aplica estilos con CSS</div>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Ejecución de scripts</div> (JavaScript)
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start  text-white">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Renderiza</div> la página y muestra el <strong>Resultado final</strong>.
+                            </div>
+                        </li>
+                    </ol>
+                    </div>
+
+
+            <!-- SECCIÓN 6 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion6">6. Descarga del Documento Original</h4>
+            <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+              <p class="h5 mb-3 text-dark">¿Prefieres el documento original?</p>
+              <a href="../assets/documentos/Actividad 3.1 Ariel Natanael.pdf" download class="btn btn-dark btn-lg">
+                Descargar PDF Original
+              </a>
+            </div>
+                </section>
+                
+            </div> </main>
+    </div> <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video3_1_3.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Video 3.1.3)</strong>
+                </a>
+                
+                <a href="video3_2_1.html" class="btn btn-info">
+                    <strong class="text-white">Siguiente Tema (Video 3.2.1) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

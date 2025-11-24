@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación 3.2.3: Laboratorio de HTML | Células Plenum</title>
+    <meta name="description" content="Evidencias del Laboratorio 3.2 sobre la creación de un micrositio utilizando solamente etiquetas HTML, sin CSS.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <header class="container-fluid bg-light p-3 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 3: Frontend y Desarrollo Web</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 3.2: HTML</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad2/unidad2.html">UNIDAD 2</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../unidad3/unidad3.html">UNIDAD 3</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">
+                📘 Documentación 3.2.3 - Evidencias del Laboratorio de HTML
+            </h3>
+
+            <div class="row g-4">
+                
+                <aside class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 90px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido de la Página</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Concepto y rol</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req1">2. Micrositio (Solo HTML)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req2">3. Múltiples Páginas</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req3">4. Estructura del Programa</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req4">5. Experimentación de Tags</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req5">6. Uso de Documentos Propios</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#req6">7. Inclusión de Multimedia</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#descarga">8. Descargar el documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                
+                <section class="col-lg-9">
+                    <div class="document-content p-4 shadow-lg bg-white rounded">
+
+
+                       <!--  SECCION 1 -->
+                        <h4 class="text-secondary border-bottom pb-2" id="seccion1">1. Concepto y Rol</h4>
+                        <div class="alert alert-info">
+                            <h4 class="alert-heading">¿Qué es HTML?</h4>
+                            <p>HTML <strong>son las siglas de HyperText Markup Language (Lenguaje de Marcado de Hipertexto)</strong>  y es el <strong>lenguaje estándar</strong>  que se utiliza para estructurar y crear el contenido de las páginas web. <strong>Es el esqueleto fundamental de la web</strong>, ya que define cómo se presentan elementos como texto, imágenes, videos y enlaces, para que los navegadores web puedan interpretarlos y mostrarlos al usuario.</p>
+                            <hr>
+                            <p>Su rol principal es definir la estructura del contenido (como encabezados, párrafos, imágenes y enlaces) mediante etiquetas, que los navegadores interpretan para mostrar la página al usuario.</p>
+                        </div>
+
+
+                       <!--  REQUISITO NUMERO 1 -->
+                    <h4 class="mt-5 mb-3 text-secondary" id="req1">2. Primer requisito: Creación del Micrositio (Solo HTML)</h4>
+                    <div class="text-center  border p-3 rounded">
+                        <div class="bg-light  text-muted">
+
+                           <!--  IMGEN 1 DE EVIDENCIA -->
+                            <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                <img src="../assets/imagenes/laboratorio 3.2 img1.png" alt="imgen de codigo html mostrando que se uso html puro" class="img-fluid rounded shadow-sm border w-100">
+                            </div>
+                        </div>
+
+                        <p>
+                            Los estilos visuales mostrados se lograron exclusivamente con atributos HTML.
+                            La estructura del micrositio se construyó sin utilizar la etiqueta &lt;style&gt; 
+                            ni archivos CSS externos (&lt;link rel="stylesheet"&gt;).
+                        </p>
+                    </div>
+                    <hr>
+
+
+                   <!--  REQUISITO NUMERO 2 -->
+
+                    <h4 class="mt-5 mb-3 text-secondary" id="req2">3. Segundo requisito: Uso de Múltiples Páginas HTM </h4>
+                    <div class="text-center  border p-3 rounded">
+                        <div class="bg-light p-5 text-muted">
+                           <!--  IMGAGEN 6 y 7 DE EVIDENCIA, se invirtio las seccion 2 por la tres, por eso el cambio de numeración de las imagnes -->
+                            <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                <img src="../assets/imagenes/laboratorio 3.2 img6.png" alt="imagen que muestra el index html" class="img-fluid rounded shadow-sm border w-75">
+                                <img src="../assets/imagenes/laboratorio 3.2 img7.png" alt="imagen que muestra la unidad 1" class="img-fluid rounded shadow-sm border w-100">
+                            </div>
+                        </div>
+                        <p>
+                            El micrositio está compuesto por varias páginas interconectadas mediante enlaces `&lt;a&gt;`. Cada unidad (1, 2 y 3) cuenta con su propio archivo HTML, además de una página principal que funciona como índice general del contenido.
+                        </p>
+                    </div>
+                    <hr>
+
+
+
+                 <!-- REQUISITO NUMERO 6 -->
+                    <h4 class="mt-5 mb-3 text-secondary" id="req3">4. Tercer requisito: Estructura del Programa Células PlenumL </h4>
+                    <div class="text-center mb-4 border p-3 rounded">
+                        <!-- IMAGEN de la 2.. 5 de EVIDENCIA -->
+                        <div class="bg-light p-5 text-muted">
+                            <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                <img src="../assets/imagenes/laboratorio 3.2 img2.png" alt="imagen que muestra el index html" class="img-fluid rounded shadow-sm border w-100">
+                                <img src="../assets/imagenes/laboratorio 3.2 img3.png" alt="imagen que muestra la unidad 1" class="img-fluid rounded shadow-sm border w-100">
+                                <img src="../assets/imagenes/laboratorio 3.2 img4.png" alt="imagen que muestra la unidaw 2" class="img-fluid rounded shadow-sm border w-100">
+                                <img src="../assets/imagenes/laboratorio 3.2 img5.png" alt="imagen que muestra la uniadad 3" class="img-fluid rounded shadow-sm border w-100">
+                            </div>
+                        <p>
+                            
+                        </div>
+                        <p >
+                            El micrositio integra toda la estructura del Programa Células Plenum hasta la Unidad 3, respetando los títulos y nombres originales de cada tema. Cada unidad se presenta en una página independiente, con sus respectivos subtítulos y contenido correspondiente.
+                        </p>
+                    </div>
+                    <hr>
+
+
+                    <!-- CUARTO REQUISITO -->
+                    <h4 class="mt-5 mb-3 text-secondary" id="req4">5. Cuarto requisito: Experimentación con Tags HTML</h4>
+                    <div class="mb-4 border p-3 rounded">
+                        <!-- IMAGENES DE 8 Y 9 DE EVIDENCIA -->
+                        <div class="bg-light p-5 text-muted">
+                            <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400 text-center">
+                                <img src="../assets/imagenes/laboratorio 3.2 img 8.png" alt="imagen que muestra etiquetas html usadas" class="img-fluid rounded shadow-sm border w-50">
+                                <img src="../assets/imagenes/laboratorio 3.2 img9.png" alt="imagen que muestra mas estiquetas html" class="img-fluid rounded shadow-sm border w-75">
+                            </div>
+                        </div>
+                        <p>
+                            Se exploraron diversas etiquetas HTML para la creación del micrositio, tales como:
+                        </p>
+                        <ul>
+                            <li><strong>Estructura:</strong>  &lt;html&gt;, &lt;head&gt;, &lt;body&gt;, &lt;header&gt;, &lt;footer&gt;,  &lt;main&gt;, &lt;section&gt;, &lt;article&gt; </li>
+                            <li><strong>Navegación:</strong> &lt;nav&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;a&gt; </li>
+                            <li><strong>Contenido multimedia:</strong>  &lt;img&gt;, &lt;iframe&gt;, &lt;video&gt; </li>
+                            <li><strong>Texto y formato:</strong>  &lt;h1&gt; a &lt;h4&gt;, &lt;p&gt;, &lt;b&gt;, &lt;i&gt;, &lt;br&gt;, &lt;hr&gt; </li>
+                            <li><strong>Tablas y organización:</strong> &lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt; </li>
+                        </ul>
+                    </div>
+                    <hr>
+
+
+                   <!--  QUINTO REQUISITO -->
+                    <h4 class="mt-5 mb-3 text-success" id="req5">6. quinto requisito: Uso de Documentos Elaborados</h4>
+                    <div class="text-center mb-4 border p-3 rounded">
+                        <!-- IAMGENE 10 DE EVIDENCIA -->
+                        <div class="bg-light p-5 text-muted">
+                          <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400 text-center">
+                                <img src="../assets/imagenes/laboratorio 3.2 img10.png" alt="imagen que muestra el index html" class="img-fluid rounded shadow-sm border w-75">
+                            </div> 
+                        </div>
+                        <p>
+                            En las páginas de las unidades,
+                            se incluyeron enlaces (<code>&lt;a href="..."&gt;</code>)
+                            que dirigen a los documentos de actividad
+                             previamente elaborados para los temas correspondientes.
+                        </p>
+                    </div>
+                    <hr>
+
+
+
+                    <!-- SEXTO REQUISITO -->
+                    <h4 class="mt-5 mb-3 text-success" id="req6">7. Requisito 6: Inclusión de Contenido Multimedia (Videos)</h4>
+                    <div class="text-center mb-4 border p-3 rounded">
+                       <!--  imagen 11 de evidencia -->
+                        <div class="bg-light p-5 text-muted">
+                            <div class="bg-gray-200 mb-3  text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400 text-center">
+                                <img src="../assets/imagenes/laboratorio 3.2 img11.png" alt="imagen que muestra el index html" class="img-fluid rounded shadow-sm border w-75">
+                            </div>
+                        </div>
+                        <p>
+                            En las páginas de las unidades, se incluyeron enlaces 
+                            <code>&lt;a href="..."&gt;</code> que dirigen a los videos que se nos recomendaba ver durante el curso.
+                        </p>
+                    </div>
+                </div>
+                <!-- SECCIÓN 6 -->
+                <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">6. Descarga del Documento Original</h4>
+                <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                    <p class="h5 mb-3 text-dark">¿Prefieres el documento original?</p>
+                    <a href="../assets/documentos/Actividad 3.2 HTML Ariel Natanael.pdf" download class="btn btn-dark btn-lg">
+                        Descargar PDF Original
+                    </a>
+                </div>
+                </section>
+                
+            </div> </main>
+    </div> <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video3_3_2.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (video 3.3.2)</strong>
+                </a>
+                
+                <a href="video3_3_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (video 3.3.1 - Tema 3: CSS) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación 2.2.5: Normalización (1FN, 2FN, 3FN) | Células Plenum</title>
+    <meta name="description" content="Proceso de normalización en bases de datos. Definición y reglas de las Formas Normales: 1FN, 2FN, y 3FN para eliminar redundancia.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/estilosintento1.css"> 
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 2.2: Normalización de Bases de Datos</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Documentación 2.2.5 - Presentación de la Normalización</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. ¿Qué es la Normalización?</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Primera Forma Normal (1FN)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Segunda Forma Normal (2FN)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion4">4. Tercera Forma Normal (3FN)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#descarga">5. Descarga del Documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        <h4 class="text-secondary mt-0 border-bottom pb-2" id="seccion1">1. ¿Qué es la Normalización?</h4>
+                        
+                        <div class="alert alert-success" role="alert">
+                            <h5 class="alert-heading">Definición:</h5>
+                            <p class="mb-0">
+                                La Normalización es un proceso que organiza los datos en las tablas de una base de datos para:
+                                <ul class="mt-2 mb-0">
+                                    <li>Eliminar <strong>redundancia</strong> (datos repetidos innecesariamente).</li>
+                                    <li>Garantizar <strong>integridad</strong> y <strong>consistencia</strong>.</li>
+                                    <li>Facilitar el <strong>mantenimiento</strong>.</li>
+                                </ul>
+                            </p>
+                            
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Primera Forma Normal (1FN)</h4>
+                        
+                        <div class="card border-info mb-6">
+                            <div class="card-header bg-info text-dark text-center fw-bold">Reglas de la 1FN</div>
+                            <div class="card-body bg-info-subtle">
+                                <p>Exige que cada celda contenga un valor <strong>único y atómico</strong> y que no existan grupos repetidos.</p>
+                                <ol class="list-group list-group-numbered">
+                                    <li class="list-group-item bg-transparent">Cada campo contiene un valor único y atómico.</li>
+                                    <li class="list-group-item bg-transparent">No hay grupos repetidos ni listas dentro de una celda.</li>
+                                    <li class="list-group-item bg-transparent">Cada fila es única (debe tener una clave primaria).</li>
+                                </ol>
+                                
+                            </div>
+                            
+                            <details class="card-footer bg-white p-4">
+                                <summary class="h5 text-info mb-3">Ver Ejemplos de 1FN</summary>
+                                
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-danger border-bottom pb-1">❌ No cumple con la 1FN</h5>
+                                        <p class="small fst-italic">Principio de atomicidad no cumplido: <code class="text-danger">Ya qué, se almacena más de un dato distinto en una sola celda</code></p>
+                                        <h6 class="text-danger small mb-1">Tabla 1: CLIENTES</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-danger">
+                                                    <tr>
+                                                        <th>ID_Pedido (PK)</th>
+                                                        <th>Cliente</th>
+                                                        <th>Productos</th>
+                                                        
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>101</td><td>Juan Pérez</td><td>'Laptp', 'Mouse'</td></tr>
+                                                    <tr><td>102</td><td>Ana Gómez</td><td>'Teclado'</td></tr>
+                                                    
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <p class="text-danger small mt-2"><strong>Problema:</strong>Esto implica que si se requiere consultar, filtrar, modificar o eliminar un producto individual, se deberá que extraerlo manualmente de ese campo, lo que complica el manejo y la integridad de los datos.</p>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h5 class="text-success border-bottom pb-1">✅ Cumple con la 1FN (Solución)</h5>
+                                        <p class="small fst-italic">Se cumple el principio de atomicidad, al separar en tablas diferentes.</p>
+                                        
+                                        <h6 class="text-success small mb-1">Tabla 1: CLIENTES</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-success">
+                                                    <tr>
+                                                        <th>ID_cliente (PK)</th>
+                                                        <th>Nombre</th>
+                                                        <th>Apellido</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>C001</td><td>Juan</td><td>Pérez</td></tr>
+                                                    <tr><td>C002</td><td>Ana</td><td>Gómez</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <h6 class="text-success small mb-1 mt-3">Tabla 2: PRODUCTOS</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-success">
+                                                    <tr>
+                                                        <th>ID_Productos (PK)</th>
+                                                        <th>Nombre_Producto</th>
+                                                        <th>Precio</th>
+                                                        <th>ID_cliente(FK)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>P001</td><td>Laptop</td><td>1200</td><td>C001</td></tr>
+                                                    <tr><td>P002</td><td>Mouse</td><td>25</td><td>C001</td></tr>
+                                                    <tr><td>P003</td><td>Teclado</td><td>600</td><td>C002</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <p class="text-success small mt-2"><strong>Beneficio:</strong> Si algún cliente compra más productos, <strong>solo se agregará</strong> registros a la tabla de productos, sin alterar la estructura general..</p>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Segunda Forma Normal (2FN)</h4>
+                        
+                        <div class="card border-warning mb-5">
+                            <div class="card-header bg-warning text-dark text-center  fw-bold">Regla de la 2FN</div>
+                            <div class="card-body bg-warning-subtle">
+                                <p>Debe estar en 1FN y todos los atributos que no son clave <strong>deben depender de la clave primaria completa</strong> .</p>
+                                <p class="small">Esta regla solo es relevante para tablas con <strong>claves primarias compuestas</strong> y sirve para evitar la <strong>dependencia parcial</strong>.</p>
+                            </div>
+
+                            <details class="card-footer bg-white p-4">
+                                <summary class="h5 text-warning mb-3">Ver Ejemplos de 2FN</summary>
+                                <div class="row g-4">
+                                <div class="col-md-6">
+                                    <h5 class="text-danger border-bottom pb-1">❌ No cumple con la 2FN</h5>
+                                    <p class="small fst-italic">Dependencia parcial: <code class="text-danger">En la tabla, la clave primaria (PK) es compuesta por los atributos: <strong>ID_Curso + ID_Profesor</strong>. Sin embargo la columa <strong>Departamento_Profesor</strong> solo depende del ID_Profesor, es decir, depende solo de una parte de la clave primaria compuesta</code></p>
+                                    <h6 class="text-danger small mb-1">Tabla 1: CURSOS</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-bordered table-striped align-middle">
+                                            <thead class="table-danger">
+                                                <tr>
+                                                    <th>ID_Curso (PK)</th>
+                                                    <th>ID_Profesor (PK)</th>
+                                                    <th>Nombre<br>_Curso</th>
+                                                    <th>Departamento<br>_Profesor</th>
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>CS101</td><td>P001</td><td>Introducción a css</td><td>Ciencias de la computación</td></tr>
+                                                <tr><td>MTH102</td><td>P001</td><td>Álgebra</td><td>Ciencias de la computación</td></tr>
+                                                <tr><td>ART103</td><td>P002</td><td>Historia del arte</td><td>Artes</td></tr>
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="text-danger small mt-2"><strong>Problema:</strong>Esto implica que se generen <strong>anomalías de actualización</strong> (o inserción, borrado, y modificación), que causan <strong>redundancia</strong>  e <strong>inconsistencia </strong> en los datos.</p>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <h5 class="text-success border-bottom pb-1">✅ Cumple con la 2FN (Solución)</h5>
+                                    <p class="small fst-italic">Se cumple el principio de atomicidad.</p>
+                                    
+                                    <h6 class="text-success small mb-1">Tabla 1: CURSOS</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-bordered table-striped align-middle">
+                                            <thead class="table-success">
+                                                <tr>
+                                                    <th>ID_curso (PK)</th>
+                                                    <th>Nombre_Curso</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>CS101</td><td>Introducción a css</td></tr>
+                                                <tr><td>MTH202</td><td>Álgebra</td></tr>
+                                                <tr><td>ART303</td><td>Ártes</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h6 class="text-success small mb-1 mt-3">Tabla 2: PROFESORES</h6>
+                                    <div class="table-responsive">
+
+                                        <table class="table table-sm table-bordered table-striped align-middle">
+                                            <thead class="table-success">
+                                                <tr>
+                                                    <th>ID_Profesor (PK)</th>
+                                                    <th>Departamento_Profesor</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>P001</td><td>Ciencias de la computación</td></tr>
+                                                <tr><td>P002</td><td>Artes</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h6 class="text-success small mb-1 mt-3">Tabla 3: ASIGNACIÓN DE CURSOS (Relación M:N)</h6>
+                                    <div class="table-responsive">
+
+                                        <table class="table table-sm table-bordered table-striped align-middle">
+                                            <thead class="table-success">
+                                                <tr>
+                                                    <th>ID_Curso (PK)</th>
+                                                    <th>ID_Profesor (PK)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>CS101</td><td>P001</td></tr>
+                                                <tr><td>MTH102</td><td>P001</td></tr>
+                                                <tr><td>ART103</td><td>P002</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="text-success small mt-2"><strong>Beneficio:</strong> Los datos se vuelven más <strong>consistentes</strong>  y la actualización es más <strong>rápida</strong>  y <strong>segura</strong> , ademas de evitar la repetición de datos, por ejemplo si Si el nombre del curso CS101 cambia, solo necesita actualizar una sola fila en la tabla CURSOS.</p>
+                                </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion4">4. Tercera Forma Normal (3FN)</h4>
+                        
+                        <div class="card border-danger mb-5">
+                            <div class="card-header bg-danger text-white text-center  fw-bold">Regla de la 3FN</div>
+                            <div class="card-body bg-danger-subtle">
+                                <p>Debe estar en 2FN y <strong>no debe tener dependencias transitivas</strong> (que un atributo no clave dependa de otro atributo no clave).</p>
+                                <p class="small">El problema aquí es que la <code>Ciudad_Oficina</code> no depende directamente del <code>ID_Empleado</code> (PK), sino del <code>ID_Oficina</code> (que no es PK), causando redundancia.</p>
+                            </div>
+
+                            <details class="card-footer bg-white p-4">
+                                <summary class="h5 text-danger mb-3">Ver Ejemplos de 3FN</summary>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-danger border-bottom pb-1">❌ No cumple con la 3FN</h5>
+                                        <p class="small fst-italic">Dependencia Transitiva: <code class="text-danger">ID_Empleado</code> → <code class="text-danger">ID_Oficina</code> → <code class="text-danger">Ciudad_Oficina</code></p>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-danger">
+                                                    <tr>
+                                                        <th>ID_Empleado (PK)</th>
+                                                        <th>Nombre</th>
+                                                        <th>ID_Oficina</th>
+                                                        <th>Ciudad_Oficina</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>101</td><td>Juan Pérez</td><td>001</td><td>Ciudad de México</td></tr>
+                                                    <tr><td>102</td><td>Ana Gómez</td><td>001</td><td>Ciudad de México</td></tr>
+                                                    <tr><td>103</td><td>Pedro Ortiz</td><td>002</td><td>Guadalajara</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <p class="text-danger small mt-2"><strong>Problema:</strong> Si el empleado 101 se muda a la oficina 003, hay que actualizar su fila. Si la Ciudad de México cambia de nombre, hay que actualizar 2 filas (redundancia).</p>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        
+                                        <h5 class="text-success border-bottom pb-1">✅ Cumple con la 3FN (Solución)</h5>
+                                        <p class="small fst-italic">Se elimina la dependencia transitiva al separar la tabla.</p>
+                                        
+                                        <h6 class="text-success small mb-1">Tabla 1: EMPLEADOS</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-success">
+                                                    <tr>
+                                                        <th>ID_Empleado (PK)</th>
+                                                        <th>Nombre</th>
+                                                        <th>ID_Oficina (FK)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>101</td><td>Juan Pérez</td><td>001</td></tr>
+                                                    <tr><td>102</td><td>Ana Gómez</td><td>001</td></tr>
+                                                    <tr><td>103</td><td>Pedro Ortiz</td><td>002</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <h6 class="text-success small mb-1 mt-3">Tabla 2: OFICINAS</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-bordered table-striped align-middle">
+                                                <thead class="table-success">
+                                                    <tr>
+                                                        <th>ID_Oficina (PK)</th>
+                                                        <th>Ciudad</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>001</td><td>Ciudad de México</td></tr>
+                                                    <tr><td>002</td><td>Guadalajara</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <p class="text-success small mt-2"><strong>Beneficio:</strong> Si la Ciudad de México cambia de nombre, solo se actualiza <strong>una vez</strong> en la tabla OFICINAS.</p>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">5. Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">¿Quieres la versión PDF original?</p>
+                            <a href="../assets/documentos/Tema 2.2 Ariel Natanael.pdf" download class="btn btn-dark btn-lg" rel="noopener noreferrer">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_2_4.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Video 2.2.4)</strong>
+                </a>
+                
+                <a href="video2_3_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (Video 2.3.1 - Tema 3: SQL) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+</body>
+</html>

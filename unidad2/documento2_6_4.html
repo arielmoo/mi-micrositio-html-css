@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio 2.6: CRUD Java con MySQL | Células Plenum</title>
+    <meta name="description" content="Documentación del Laboratorio 2.6: Desarrollo de un CRUD completo en Java con interfaz gráfica, siguiendo el Modelo Vista-Controlador (MVC) y conexión a MySQL.">
+    
+    <!-- Enlace a Bootstrap 5.3.8  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <link rel="stylesheet" href="../assets/css/estilosintento1.css"> 
+    
+
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Laboratorio 2.6: CRUD Java con MySQL (Modelo Dual)</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">💻 Documentación Laboratorio 2.6.4 - Desarrollo de CRUD en Java</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <!-- Índice Fijo -->
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido Lab 2.6</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Introducción</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Estructura de la Base de Datos</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Funcionalidad (CRUD)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#guardar">3.1. Guardar (Create)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#buscar">3.2. Buscar (Read)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#actualizar">3.3. Actualizar (Update)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#eliminar">3.4. Eliminar (Delete)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#descarga">3.5. Descarga el documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        
+                        <!-- 1. Requerimientos Cubiertos -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion1">1. Introducción</h4>
+                        <div class="row g-3 mb-5 text-center">
+                                <!-- Introducción -->   
+                                <div class="alert alert-info border-primary border-2 border-start" role="alert">
+                                    <h5 class="alert-heading text-primary">Objetivo del Laboratorio</h5>
+                                        <p class="mb-0 ">
+                                            Implementar un sistema de gestión de datos CRUD en Java, utilizando el paradigma de POO, arquitectura MVC y estableciendo conexión persistente con MySQL.
+                                     </p>
+                                </div>
+                                
+                                <!-- que es myql -->   
+                                <div class="col-md-4">
+                                <div class="card h-100 bg-secondary-subtle border-secondary">
+                                    <div class="card-header bg-secondary text-white">¿Que es mysql?</div>
+                                    <div class="card-body">
+                                        <p class="card-text">MySQL es un sistema de gestión de bases de datos relacionales (SGBDR) de código abierto, muy popular, que almacena datos en tablas organizadas en filas y columnas. Utiliza el lenguaje SQL para definir, manipular y consultar datos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100 bg-info-subtle border-info">
+                                    <div class="card-header bg-info text-white">¿Qué es el modelo MVC?</div>
+                                    <div class="card-body">
+                                        <p class="card-text">El modelo MVC es un patrón de diseño de software que organiza una aplicación en tres componentes interconectados para separar la lógica de negocio de la interfaz de usuario y así mejorar la organización y mantenibilidad del código.</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- que es crud -->
+                            <div class="col-md-4">
+                                <div class="card h-100 bg-success-subtle border-success">
+                                    <div class="card-header bg-success text-white">¿Qué es un CRUD?</div>
+                                    <div class="card-body">
+                                        <p class="card-text">CRUD es un acrónimo de las cuatro operaciones básicas para gestionar datos en una base de datos: Create (Crear), Read (Leer), Update (Actualizar) y Delete (Eliminar). Estas funciones son fundamentales para crear, acceder, modificar y eliminar la información persistente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-3 small">
+
+                        <!-- 2. Estructura de la Base de Datos -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Creación de la Base de Datos y Tablas</h4>
+                        <p class="lead">Para este proyecto, diseñé una base de datos relacional llamada EscuelaDB. Definí las tablas necesarias y luego inserté datos de muestra para su inicialización:</p>
+                        
+                        <!-- CREACION BD -->
+                        <h6 class="text-primary mt-0 mb-1 ">Sentencias SQL para la Creación:</h6>
+                        <pre><code class="language-sql mt-0">--Creacion de la base de datos--                            
+CREATE DATABASE EscuelaDB;
+USE EscuelaDB;
+</code></pre>
+
+                        <!-- TABLA ALUMNOS -->
+                        <h6 class="text-primary mt-5">Sentencias SQL para la tabla de alumnos:</h6>
+                        <pre><code class="language-sql">CREATE DATABASE EscuelaDB;
+USE EscuelaDB;
+
+CREATE TABLE alumnos (
+    id_alumno INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    fecha_nacimiento DATE,
+    email VARCHAR(100) UNIQUE
+);
+
+INSERT INTO alumnos (nombre, apellido, fecha_nacimiento, email) VALUES
+('Juan', 'Ramirez', '2005-03-15', 'juan.ramirez@alumno.com'),
+('María', 'González', '2006-07-22', 'maria.gonzalez@alumno.com'),
+('Pedro', 'Hernández', '2004-11-05', 'pedro.hernandez@alumno.com');
+</code></pre>
+
+
+
+                        <!-- TABLA PROFESORES -->
+                        <h6 class="text-primary mt-5">Sentencias SQL para la tabla de profesores:</h6>
+                        <pre><code class="language-sql">USE EscuelaDB;
+
+-- Tabla de profesores
+CREATE TABLE profesores (
+    id_profesor INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    especialidad VARCHAR(100),
+    email VARCHAR(100) UNIQUE
+);
+
+
+-- Insertar profesores
+INSERT INTO profesores (nombre, apellido, especialidad, email) VALUES
+('Laura', 'Martínez', 'Matemáticas', 'laura.martinez@escuela.com'),
+('Carlos', 'Pérez', 'Historia', 'carlos.perez@escuela.com'),
+('Ana', 'López', 'Informática', 'ana.lopez@escuela.com');
+</code></pre>
+                        <!-- TABLA MATERIAS -->
+                        <h6 class="text-primary mt-5">Sentencias SQL para la tabla de materias:</h6>
+                        <pre><code class="language-sql">USE EscuelaDB;
+-- Tabla de materias
+CREATE TABLE materias (
+    id_materia INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_profesor INT,
+    FOREIGN KEY (id_profesor) REFERENCES profesores(id_profesor)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE);
+
+
+
+-- Insertar materias (asociadas a un profesor por id_profesor)
+INSERT INTO materias (nombre, id_profesor) VALUES
+('Álgebra', 1),      
+('Historia Universal', 2), 
+('Programación I', 3),     
+('Geometría', 1),   
+('Bases de Datos', 3);     
+
+</code></pre>
+
+                        <!-- TABLA Puente -->
+                        <h6 class="text-primary mt-5">Sentencias SQL para la tabla de apoyo:</h6>
+                        <pre><code class="language-sql">USE EscuelaDB;
+-- tabla puente
+CREATE TABLE alumno_materia (
+    id_alumno INT,
+    id_materia INT,
+    PRIMARY KEY (id_alumno, id_materia),
+    FOREIGN KEY (id_alumno) REFERENCES alumnos(id_alumno)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (id_materia) REFERENCES materias(id_materia)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+-- Inscribir alumnos en materias (tabla puente alumno_materia)
+INSERT INTO alumno_materia (id_alumno, id_materia) VALUES
+(1, 1), 
+(1, 3), 
+(2, 2), 
+(2, 4), 
+(3, 1), 
+(3, 5), 
+(4, 3), 
+(5, 2), 
+(5, 5);
+   
+</code></pre>
+
+                        <!-- 3. Funcionalidad (CRUD) -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Funcionalidad de la Aplicación (CRUD)</h4>
+                        
+                        <!-- 3.1. Guardar (Create) -->
+                        <h5 class="text-prima mt-4" id="guardar">3.1. Guardar (Create) - Inserción de un Nuevo Alumno</h5>
+                        <p class="small">
+                            El usuario introduce los datos del nuevo alumno (Nombre, Apellido, Fecha de Nacimiento y Correo Electrónico) en los campos de texto. Al hacer clic en el botón **"Guardar"**, se ejecuta la sentencia `INSERT` en MySQL.
+                        </p>
+                        
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">Demostración Gráfica</h6>
+                                <p class="small mb-2">
+                                    <ul>
+                                        <li><strong>Inserción de datos:</strong>  Se llenan los campos del formulario con la información del nuevo alumno (nombre, apellido, fecha de nacimiento y correo electrónico).</li>
+                                        <li><strong>Ejecución:</strong>  Al hacer clic en el botón "Guardar" , el sistema procesa la información y la inserta en la base de datos.</li>
+                                        <li><strong>Validación:</strong> Se muestra una ventana de confirmación que indica si la operación fue exitosa o si ocurrió un error. En este caso, la ventana confirma que el alumno se guardó correctamente.</li>
+                                    </ul>
+                                    A continuación se muestra la interfaz de usuario al momento de guardar un nuevo registro y la confirmación de la operación:
+                                </p>
+                                
+                                <!-- Imagen 1: Interfaz con datos y modal de éxito -->
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img1.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-75">
+                                </div>
+
+                                <p class="small text-center mt-2 text-muted"><em>Captura de la interfaz al guardar el registro.</em></p>
+                            </div>
+                        </div>
+                        
+                        <h6 class="text-primary mt-4">Verificación en la Base de Datos:</h6>
+                        <p class="lead">La siguiente imagen muestra la consulta en MySQL, confirmando la inserción del nuevo alumno en la tabla `alumnos`.</p>
+                        
+                        <!-- Imagen 2: MySQL Workbench antes y después de Insert -->
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary lead">Verificación SQL</h6>
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img2.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-100">
+                                </div>
+                                <p class="small text-center mt-2 text-muted"><em>Comparación de la tabla antes y después de la operación de Guardar.</em></p>
+                            </div>
+                        </div>
+                        
+
+
+
+                        <!-- 3.2. Buscar (Read) -->
+                        <h5 class="text-prima mt-5" id="buscar">3.2. Buscar (Read) - Mostrar Registros</h5>
+                        <p class="lead">
+                            El proceso de búsqueda permite al usuario obtener todos los alumnos existentes en la base de datos o buscar un registro específico por su `id_alumno`.
+                        </p>
+                        
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">Proceso de búsqueda</h6>
+                                <p class="small mb-2">
+                                    <ul>
+                                        <li><strong>Búsqueda por ID:</strong>  Se introduce el ID del alumno recién creado en el campo correspondiente.</li>
+                                        <li><strong>Ejecución:</strong>   Al hacer clic en el botón "Buscar", la aplicación consulta a la base de datos para leer el registro con ese ID.</li>
+                                        <li><strong>Validación:</strong> Los campos de texto del formulario se rellenan automáticamente con la información del alumno encontrado, lo que demuestra que la función de búsqueda opera correctamente.</li>
+                                    </ul>
+                                    A continuación se muestra la interfaz de usuario al momento de buscar un registro:
+                                </p>
+                                
+                                <!-- Imagen 3 para ver la busqueda exitosa -->
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img3.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-75">
+                                </div>
+
+                                <p class="small text-center mt-2 text-muted"><em>Captura de la interfaz buscar un registro.</em></p>
+                            </div>
+                        </div>
+
+                        <!-- 3.3. Actualizar (Update) -->
+                        <h5 class="text-prima mt-5" id="actualizar">3.3. Actualizar (Update) - Modificación de Datos</h5>
+                        <p class="small">
+                            Esta funcionalidad permite al usuario modificar los datos de un alumno existente, identificándolo por su `id_alumno`.
+                        </p>
+                        
+                        
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">Proceso de Actualización</h6>
+                                <p class="small mb-2">
+                                    <ul>
+                                        <li><strong>Modificación de datos:</strong>  Se utiliza el botón "Buscar" para cargar los datos de un alumno existente. Luego, se modifican uno o más campos en el formulario.</li>
+                                        <li><strong>Ejecución:</strong>   Al hacer clic en el botón "Actualizar", el sistema envía la información modificada a la base de datos.</li>
+                                        <li><strong>Validación:</strong> Se presenta una ventana de confirmación que indica el estado de la actualización. La prueba concluye exitosamente al verificar en la base de datos que los datos del alumno han sido correctamente modificados.</li>
+                                    </ul>
+                                    A continuación se muestra la interfaz de usuario al momento de actualizar un registro:
+                                </p>
+                                <!-- Imagen 4: para ver el regitro actualizado -->
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img4.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-75">
+                                </div>
+                                <p class="small text-center mt-2 text-muted"><em>Visualización del cambio de datos antes de la confirmación.</em></p>
+                            </div>
+                        </div>
+                        <!-- Imagen 5: MySQL Workbench antes y después de Insert -->
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary lead">Verificación SQL</h6>
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img5.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-100">
+                                </div>
+                                <p class="small text-center mt-2 text-muted"><em>Comparación de la tabla antes y después de la actualizar el nombre de un registro.</em></p>
+                            </div>
+                        </div>
+                        
+                        <!-- 3.4. Eliminar (Delete) -->
+                        <h5 class="text-prima mt-5" id="eliminar">3.4. Eliminar (Delete) - Baja de Registros</h5>
+                        <p class="small">
+                            Permite eliminar un registro completo de la base de datos a través de la interfaz. Esto utiliza la sentencia `DELETE FROM` de SQL.
+                        </p>
+                        
+                        <!-- Placeholder para Imagen 6: MySQL Workbench después de Delete -->
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">Verificación Final</h6>
+                                <p class="small mb-2">
+                                    <ul>
+                                        <li><strong>Selección de registro:</strong>   Con el alumno aún visible en el formulario, se hace clic en el botón "Eliminar".</li>
+                                        <li><strong>Confirmación:</strong>  El sistema solicita una confirmación mediante una ventana de diálogo para evitar eliminaciones accidentales.</li>
+                                        <li><strong>Validación:</strong> Tras confirmar la acción, el sistema muestra un mensaje indicando el resultado de la operación. La ausencia de un mensaje de error y la subsecuente verificación en la base de datos confirman que el registro ha sido eliminado con éxito.</li>
+                                    </ul>
+                                    A continuación se muestra la interfaz de usuario al momento de eliminar un registro:
+                                </p>
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img6.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-75">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img7.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-75">
+                                </div>
+                                <p class="small text-center mt-2 text-muted"><em>Resultado al elimanar un registro con su respectivo mensaje de confirmación</em></p>
+                            </div>
+                        </div>
+
+                    <!-- Imagen 5: MySQL Workbench antes y después de Insert -->
+                        <div class="card mb-4 card-concept border-primary shadow-sm">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary lead">Verificación SQL</h6>
+                                <div class="bg-gray-200 p-5 text-center text-gray-500 rounded-lg border-dashed border-2 border-gray-400">
+                                    <img src="../assets/imagenes/laboratorio 2.6 img8.png" alt="vista del home la aplicaion en java" class="img-fluid rounded shadow-sm border w-100">
+                                </div>
+                                <p class="small text-center mt-2 text-muted"><em>Comparación de la tabla antes y después de la eliminar un registro.</em></p>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga"> 3.5 Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">Documento Original PDF</p>
+                            <a href="../assets/documentos/Actividad 2.6 JAVA Ariel NatanaelMoo May.pdf" download class="btn btn-dark btn-lg">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_6_3.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (video 2.6.3 )</strong>
+                </a>
+                
+                <a href="video2_7_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (Video 2.7.1 - Tema 7: API) ➡<</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+</body>
+</html>

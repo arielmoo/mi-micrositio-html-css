@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación 1.1.3: Etapas del Proceso de Ingeniería</title>
+  <meta name="description" content="Información esencial sobre el proceso de Ingeniería de Software, sus etapas fundamentales y modelos de gestión como Cascada, Incremental y Scrum.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/estilosintento1.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="container-fluid bg-light p-4 border-bottom text-center">
+    <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 1: Inducción al Programa Células Plenum</h1>
+    <h2 class="h4 text-secondary mt-2">Tema 1.1: Visión General del Proceso</h2>
+  </header>
+
+  <!-- NAVBAR SUPERIOR -->
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link active" href="unidad1.html">UNIDAD 1</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../unidad2/unidad2.html">UNIDAD 2</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  
+  <!-- MENÚ LATERAL  cuando se hace pequeño la pagina-->
+  <div class="col-12 d-lg-none mb-3">
+    <div class="accordion" id="mobileTocAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingMobileToc">
+          <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMobileToc" aria-expanded="false" aria-controls="collapseMobileToc">
+            Contenido de la Página
+          </button>
+        </h2>
+        <div id="collapseMobileToc" class="accordion-collapse collapse" aria-labelledby="headingMobileToc" data-bs-parent="#mobileTocAccordion">
+          <div class="accordion-body p-0">
+            <div class="card p-3 shadow-sm bg-light rounded-0 border-0">
+              <nav id="toc-mobile">
+                <ul class="nav flex-column small">
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Concepto y Rol</a></li>
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Descripciones Fundamentales</a></li>
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Métodos Formales</a></li>
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion4">4. Gestión de Proyectos</a></li>
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion5">5. Tipos de Modelo</a></li>
+                  <li class="nav-item"><a class="nav-link text-primary" href="#seccion6">6. Descarga</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container my-5">
+    <main>
+      <h3 class="text-primary mb-4 border-bottom pb-2">
+        📘 Documentación 1.1.3 - Etapas del Proceso de Ingeniería de Software
+      </h3>
+
+      <div class="row g-4">
+        <!-- MENÚ LATERAL -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="sticky-top" style="top: 20px;">
+          <div class="card p-3 shadow-sm bg-light">
+            <h5 class="card-title text-secondary border-bottom pb-2">Contenido de la Página</h5>
+            <nav id="toc-desktop">
+              <ul class="nav flex-column small">
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Concepto y Rol</a></li>
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Descripciones Fundamentales</a></li>
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Métodos Formales</a></li>
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion4">4. Gestión de Proyectos</a></li>
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion5">5. Tipos de Modelo</a></li>
+                <li class="nav-item"><a class="nav-link text-primary" href="#seccion6">6. Descarga</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+        
+
+        <!-- CONTENIDO -->
+        <div class="col-lg-9">
+          <section class="document-content p-4 shadow-lg bg-white rounded">
+
+            <!-- SECCIÓN 1 -->
+            <h4 class="text-secondary border-bottom pb-2" id="seccion1">1. Concepto y Rol</h4>
+            <div class="alert alert-info">
+              <h4 class="alert-heading">¿Qué es la Ingeniería en Software?</h4>
+              <p>Es una disciplina cuyo propósito es el <strong>desarrollo, gestión y mantenimiento de software</strong> por un equipo especializado que aplica principios de ingeniería para garantizar productos confiables y duraderos.</p>
+              <hr>
+              <p>Un <strong>Ingeniero en Software</strong> resuelve problemas mediante el desarrollo de aplicaciones informáticas, además de redactar y documentar tanto el proyecto como el código.</p>
+            </div>
+
+            <!-- SECCIÓN 2 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Descripciones Fundamentales</h4>
+            <div class="row g-4 mb-5">
+              <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                  <div class="card-header bg-primary text-white">Requerimientos y Especificaciones</div>
+                  <div class="card-body">
+                    <h5>Requerimientos</h5>
+                    <p>Son las <strong>necesidades o problemas</strong> que tiene el cliente, expresados en lenguaje natural.</p>
+                    <h5>Especificaciones</h5>
+                    <p>Descripción formal de las tareas que debe realizar el programador, reduciendo la ambigüedad.</p>
+                    <p class="small fst-italic">Principio: La especificación (S) es una descripción apropiada de los requerimientos (R).</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                  <div class="card-header bg-success text-white">Diseño y Programación</div>
+                  <div class="card-body">
+                    <h5>Diseño</h5>
+                    <p>Divide el sistema en <strong>módulos o componentes</strong> para facilitar su construcción y mantenimiento.</p>
+                    <h5>Programar</h5>
+                    <p>Escribir el <strong>código fuente</strong> que implementa correctamente las especificaciones.</p>
+                    <p class="small fst-italic">Principio: El programa (P) es una implementación correcta de las especificaciones (S).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 3 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Métodos Formales</h4>
+            <div class="card border-info mb-5">
+              <div class="card-body">
+                <p class="lead">Son técnicas matemáticas y lógicas que se usan para desarrollar software de manera rigurosa.</p>
+                <h6>Ventajas:</h6>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item">Mayor precisión y confiabilidad en sistemas críticos.</li>
+                  <li class="list-group-item">Menos errores en diseño y codificación.</li>
+                  <li class="list-group-item">Facilita la documentación y el mantenimiento.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 4 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion4">4. Gestión de Proyectos</h4>
+            <div class="accordion mb-5" id="gestionAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-white" data-bs-toggle="collapse" data-bs-target="#alcance">Alcance del Proyecto</button>
+                </h2>
+                <div id="alcance" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    Determina qué entregables y objetivos se deben cumplir, así como las tareas necesarias para lograrlos.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-white" data-bs-toggle="collapse" data-bs-target="#ciclo">Ciclo de Vida del Proyecto</button>
+                </h2>
+                <div id="ciclo" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <ul>
+                      <li><strong>Inicio:</strong> Definir objetivos y recursos.</li>
+                      <li><strong>Planificación:</strong> Crear planes detallados.</li>
+                      <li><strong>Ejecución:</strong> Implementar y coordinar tareas.</li>
+                      <li><strong>Monitoreo:</strong> Supervisar y ajustar.</li>
+                      <li><strong>Cierre:</strong> Documentar y entregar resultados.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-dark text-white" data-bs-toggle="collapse" data-bs-target="#riesgos">Plan de Riesgos y Estimación</button>
+                </h2>
+                <div id="riesgos" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    Identificar, documentar y planificar los riesgos, definiendo estrategias de mitigación o respuesta. También incluye la estimación de costos y esfuerzos.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 5 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion5">5. Tipos de Modelo de Desarrollo</h4>
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-danger">
+                  <div class="card-header  bg-danger text-white">Modelo Cascada</div>
+                  <div class="card-body" >
+                    <ul>
+                      <li>Secuencial y lineal: cada fase inicia tras la anterior.</li>
+                      <li><strong>Ventaja:</strong> Estructura clara y documentación detallada.</li>
+                      <li><strong>Desventaja:</strong> Poco flexible ante cambios.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3 " >
+                <div class="card h-100 border-warning">
+                  <div class="card-header bg-warning text-dark ">Modelo Incremental</div>
+                  <div class="card-body  ">
+                    <ul>
+                      <li>Se desarrolla por partes progresivas que agregan funciones.</li>
+                      <li><strong>Ventaja:</strong> Permite ajustes continuos según retroalimentación.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-info">
+                  <div class="card-header bg-info text-white">Modelo Evolutivo</div>
+                  <div class="card-body">
+                    <ul>
+                      <li>Refina el producto con cada iteración.</li>
+                      <li><strong>Ventaja:</strong> Alta adaptabilidad.</li>
+                      <li><strong>Desventaja:</strong> Puede desviarse de los requerimientos iniciales.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-success">
+                  <div class="card-header bg-success text-white">Modelo Scrum (Ágil)</div>
+                  <div class="card-body">
+                    <ul>
+                      <li>Incluye reuniones diarias y revisión continua.</li>
+                      <li><strong>Ventaja:</strong> Flexibilidad y entrega constante de valor.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 6 -->
+            <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion6">6. Descarga del Documento Original</h4>
+            <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+              <p class="h5 mb-3 text-dark">¿Prefieres el documento original?</p>
+              <a href="../assets/documentos/Actividad 1.1 Ariel Natanael.pdf" download class="btn btn-dark btn-lg">
+                Descargar PDF Original
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer class="bg-dark text-white py-3 mt-auto">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+        <a href="video1_1_2.html" class="btn btn-outline-info">
+          <strong class="text-white"> ⬅ Anterior (Video 1.1.2)</strong>
+        </a>
+                
+        <a href="video1_2_1.html" class="btn btn-outline-info">
+            <strong class="text-white">Siguiente (Video 1.2.1 - Tema 1.2: Requerimientos) ➡</strong>
+        </a>
+      </div>
+      <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+    </div>
+  </footer>
+    
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

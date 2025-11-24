@@ -1,0 +1,195 @@
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="row">
+
+        <!-- TARJETA UNIDAD 1 -->
+        <div class="col-xs-12 col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="assets/imagenes/imagen_u1.png" class="card-img-top card-img-fixed-height" alt="Imagen Unidad 1">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Unidad 1: Fundamentos y Estructura</h5>
+                    <p class="card-text">
+                        Conceptos clave del desarrollo de aplicaciones, organización de archivos, y el uso inicial de Bootstrap para la estructura básica.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="unidad1/unidad1.html" class="btn btn-dark w-100">Ver Temas de la Unidad 1</a>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- TARJETA UNIDAD 2 -->
+        <div class="col-xs-12 col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="assets/imagenes/imagen_u2.png" class="card-img-top card-img-fixed-height" alt="Imagen Unidad 2">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Unidad 2: Componentes y Responsividad</h5>
+                    <p class="card-text">
+                        Exploración profunda de componentes de Bootstrap (Navbars, Cards, Forms) y la aplicación del diseño responsivo.
+                    </p>
+                </div>
+                 <div class="card-footer">
+                    <a href="unidad2/unidad2.html" class="btn btn-dark w-100">Ver Temas de la Unidad 2</a>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- TARJETA UNIDAD 3 -->
+        <div class="col-xs-12  col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="assets/imagenes/imagen_u3.png" class="card-img-top card-img-fixed-height" alt="Imagen Unidad 3">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Unidad 3: Interactividad y Despliegue</h5>
+                    <p class="card-text">
+                        Integración de JavaScript, prácticas avanzadas y consideraciones finales para el despliegue del proyecto web.
+                    </p>
+                </div>
+                 <div class="card-footer">
+                    <a href="unidad3/unidad3.html" class="btn btn-dark w-100">Ver Temas de la Unidad 3</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTRAR LAS TARJETAS 4 Y 5 -->
+        <div class="row justify-content-center"> 
+
+
+            <!-- TARJETA UNIDAD 4 -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-secondary bg-light"> 
+                    <img src="assets/imagenes/imagen_u4.png" class="card-img-top card-img-fixed-height" alt="Imagen Unidad 4" style="filter: grayscale(100%);">
+                    <div class="card-body text-muted text-center">
+                        <h5 class="card-title">Unidad 4: Bases de Datos y Servidor</h5>
+                        <p class="card-text">
+                            **TRABAJANDO EN ELLO**
+                        </p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button class="btn btn-outline-secondary w-100" disabled>Unidad Bloqueada</button>
+                    </div>
+                </div>
+            </div>
+       
+
+            <!-- TARJETA UNIDAD 5 -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-secondary bg-light">
+                    <img src="assets/imagenes/imagen_u5.png" class="card-img-top card-img-fixed-height" alt="Imagen Unidad 5" style="filter: grayscale(100%);">
+                    <div class="card-body text-muted text-center">
+                        <h5 class="card-title">Unidad 5: Seguridad y Optimización</h5>
+                        <p class="card-text">
+                            **TRABAJANDO EN ELLO**
+                        </p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button class="btn btn-outline-secondary w-100" disabled>Unidad Bloqueada</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+
+
+                            <!-- 3.1. Abstracción -->
+                        <h5 class="text-prima mt-4" id="abstraccion">3.1. Abstracción</h5>
+                        <p >
+                            Para el Cliente, elegimos incluir únicamente la información esencial para el negocio, como el nombre, apellidos y teléfono, mientras omitimos detalles irrelevantes
+                        </p>
+                        <div class="card mb-4 card-concept border-success shadow-sm">
+                            <div class="card-body bg-light">
+                                <h6 class="card-title text-success">Ejemplo</h6>
+                                    <div class="text-start my-3">
+                                        <p class="fw-bold text-muted">Para el Cliente, elegimos incluir únicamente la información esencial para el negocio, como el nombre, apellidos y teléfono, mientras omitimos detalles irrelevantes.</p>
+                                        <img src="../assets/imagenes/laboratorio 2.5 img1.png" class="img-fluid rounded shadow-sm border w-25">
+                                    </div>
+                            </div>
+                        </div>
+
+                        <!-- 3.2. Encapsulamiento -->
+                        <h5 class="text-prima mt-5" id="encapsulamiento">3.2. Encapsulamiento</h5>
+                        <p class="small">
+                            Es la práctica de **agrupar datos y métodos** que operan sobre esos datos en una sola unidad (el objeto), y **proteger** el acceso directo a los datos internos (hacerlos privados).
+                        </p>
+                        <div class="card mb-4 card-concept border-success shadow-sm">
+                            <div class="card-body bg-light">
+                                <h6 class="card-title text-success">Ejemplo de Encapsulamiento (Salario)</h6>
+                                <p class="small mb-1">
+                                    El atributo `salario` de un objeto `Empleado` debe ser privado. Solo se puede modificar a través de un método público como `setSalario(monto)`, que puede incluir validaciones (Ej. asegurar que el salario no sea negativo). Esto protege los datos sensibles de accesos no autorizados.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 3.3. Herencia -->
+                        <h5 class="text-prima mt-5" id="herencia">3.3. Herencia</h5>
+                        <p class="small">
+                            Permite que una clase hija (subclase) herede **propiedades y comportamientos** de una clase padre (superclase). Esto promueve la **reutilización de código**.
+                        </p>
+                        <div class="card mb-4 card-concept border-success shadow-sm">
+                            <div class="card-body bg-light">
+                                <h6 class="card-title text-success">Ejemplo de Herencia (Equipo de Taller)</h6>
+                                <p class="small mb-1">
+                                    La clase base es `Equipo` (con atributos comunes como `Marca`, `Modelo`, `Serie`). Las subclases como `Laptop` e `Impresora` heredan estos atributos y solo añaden los suyos propios:
+                                </p>
+                                <pre class="small"><code>// Lo común se define en la clase padre
+class Equipo {
+    Marca;
+    Modelo;
+    Serie;
+}
+
+// Laptop solo añade lo específico
+class Laptop extends Equipo { 
+    Procesador;
+    TarjetaGrafica;
+    MemoriaRAM;
+}
+
+// Impresora solo añade lo específico
+class Impresora extends Equipo { 
+    TipoTinta;
+    Multifuncional;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- 3.4. Polimorfismo -->
+                        <h5 class="text-prima mt-5" id="polimorfismo">3.4. Polimorfismo</h5>
+                        <p class="small">
+                            Significa "múltiples formas". Es la capacidad de un objeto de tomar múltiples formas, permitiendo que un mismo método (`Atacar()`) se comporte de manera diferente según el tipo de objeto que lo invoque.
+                        </p>
+                        <div class="card mb-4 card-concept border-success shadow-sm">
+                            <div class="card-body bg-light">
+                                <h6 class="card-title text-success">Ejemplo de Polimorfismo (Personajes)</h6>
+                                <p class="small mb-1">
+                                    Tenemos una clase base `Personaje` con el método `Atacar()`. Cada subclase implementa `Atacar()` de forma única:
+                                </p>
+                                <pre class="small"><code>// Clase Base: Personaje
+abstract class Personaje {
+    abstract Atacar(); // Método abstracto
+}
+
+// Subclase 1: Guerrero
+class Guerrero extends Personaje {
+    Atacar() { 
+        return "Realiza un ataque cuerpo a cuerpo.";
+    }
+}
+
+// Subclase 2: Mago
+class Mago extends Personaje {
+    Atacar() { 
+        return "Lanza un hechizo de fuego.";
+    }
+}
+
+// Ambos objetos llaman al mismo método Atacar(), pero con resultados distintos.</code></pre>
+                            </div>
+                        </div>

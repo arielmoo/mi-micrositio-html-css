@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 2.7: API (Interfaz de Programación de Aplicaciones) | Células Plenum</title>
+    <meta name="description" content="Documentación del Tema 2.7: Definición, funcionamiento, arquitectura y formatos de respuesta (JSON/XML) de las Interfaces de Programación de Aplicaciones (API).">
+    
+    <!-- Enlace a Bootstrap 5.3.8 ) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+    
+
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 2.7: Interfaz de Programación de Aplicaciones (API)</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Tema 2.7.6 - El Lenguaje Universal de Software</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <!-- Índice Fijo -->
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido Tema 2.7</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-prima" href="#seccion1">1. Definición y Arquitectura</a></li>
+                                    <li class="nav-item"><a class="nav-link text-prima" href="#seccion2">2. Funcionamiento: Request/Response</a></li>
+                                    <li class="nav-item"><a class="nav-link text-prima" href="#seccion3">3. Métodos HTTP (CRUD)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-prima" href="#seccion4">4. Formatos de Respuesta (JSON/XML)</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        <!-- 1. Definición y Arquitectura -->
+                        <h4 class="text-secondary mt-2 border-bottom pb-2" id="seccion1">1. ¿Qué es una API y su rol en la Arquitectura?</h4>
+                        
+                        <div class="alert alert-success border-success border-2 border-start" role="alert">
+                            <h5 class="alert-heading text-prima">Definición de API</h5>
+                            <p class="mb-0 small">
+                                Una <strong>API (Application Programming Interface)</strong> actúa como un contrato o mediador que permite a dos sistemas de software comunicarse entre sí, sin que el desarrollador del cliente tenga que saber cómo funciona internamente el servidor.
+                                Es la capa que define las reglas para solicitar y recibir información.
+                                
+                            </p>
+                        </div>
+                        
+                        <div class="card card-concept border-primary shadow-sm mt-3">
+                            <div class="card-body bg-primary-subtle ">
+                                <h6 class="card-title text-prima ">Arquitectura de Software</h6>
+                                <p class="mb-0">
+                                    La arquitectura de software es la estructura organizativa fundamental de un sistema. La API es clave porque <strong>define los límites y la comunicación</strong>  entre los distintos componentes (por ejemplo, entre el <strong>Front-end</strong> y el <strong>Back-end</strong>), asegurando que el sistema sea modular, escalable y fácil de mantener.
+                                </p>
+                            </div>
+                        </div>
+                        
+<h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Funcionamiento de una API: Solicitud y Respuesta</h4>
+<p class="small">
+    El proceso de comunicación a través de una API se basa en un ciclo simple: <strong>el cliente realiza una Solicitud (Request)</strong> y <strong>el servidor envía una Respuesta (Response)</strong>.
+</p>
+
+<div class="row g-3">
+    
+    <div class="col-md-6">
+        <div class="card h-100 rounded shadow-sm border-0">
+            <div class="card-header text-white fw-bold d-flex align-items-center" 
+                 style="background-color: #0d6efd; min-height: 60px; border-top-left-radius: calc(0.25rem - 1px); border-top-right-radius: calc(0.25rem - 1px);">
+                 <h6 class="card-title text-white mb-0">La Solicitud (Request)</h6>
+            </div>
+            
+            <div class="card-body bg-light">
+                <ul class="small mb-0 list-unstyled">
+                    <li><strong class="text-primary">Cliente a API:</strong> El cliente (ej. un navegador web o una app móvil) hace una acción (ej. un clic en "Comprar").</li>
+                    <li><strong class="text-primary">Envío:</strong> Esta acción se traduce en una solicitud HTTP enviada a la API.</li>
+                    <li><strong class="text-primary">Validación:</strong> La API valida permisos y dirige la solicitud al Back-end.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card h-100 rounded shadow-sm border-0">
+            <div class="card-header text-white fw-bold d-flex align-items-center" 
+                 style="background-color: #0d6efd; min-height: 60px; border-top-left-radius: calc(0.25rem - 1px); border-top-right-radius: calc(0.25rem - 1px);">
+                 <h6 class="card-title text-white mb-0">La Respuesta (Response)</h6>
+            </div>
+            
+            <div class="card-body bg-light">
+                <ul class="small mb-0 list-unstyled">
+                    <li><strong class="text-primary">Proceso:</strong> El servidor procesa la lógica (ej. actualiza inventario, accede a DB).</li>
+                    <li><strong class="text-primary">Retorno:</strong> Una vez terminado, el servidor envía una respuesta de vuelta al cliente.</li>
+                    <li><strong class="text-primary">Contenido:</strong> La respuesta incluye un **código de estado** (ej. 200 OK, 404 Not Found) y los **datos** solicitados (ej. JSON).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+</div>
+                        
+                        <!-- 3. Métodos HTTP (CRUD) -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Los Métodos HTTP y su relación con el CRUD</h4>
+                        <p class="small">
+                            Las API REST utilizan los verbos (métodos) de HTTP para indicar la acción que se desea realizar sobre un recurso en el servidor. Estos métodos se mapean directamente a las operaciones de Bases de Datos (CRUD).
+                        </p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped small">
+                                <thead class="bg-success text-white">
+                                    <tr>
+                                        <th>Operación CRUD</th>
+                                        <th>Método HTTP</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>C</strong>reate (Crear)</td>
+                                        <td><pre>POST</pre></td>
+                                        <td>Envía datos al servidor para crear un nuevo recurso.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>R</strong>ead (Leer)</td>
+                                        <td><pre>GET</pre></td>
+                                        <td>Solicita datos de un recurso específico o una lista de recursos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>U</strong>pdate (Actualizar)</td>
+                                        <td><pre>PUT</pre></td>
+                                        <td>Reemplaza o modifica un recurso existente por completo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>D</strong>elete (Eliminar)</td>
+                                        <td><pre>DELETE</pre></td>
+                                        <td>Elimina el recurso especificado en la ruta.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 4. Formatos de Respuesta (JSON/XML) -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion4">4. Formatos de Respuesta: JSON y XML</h4>
+                        <p class="small">
+                            El servidor necesita un formato universal para enviar datos de vuelta al cliente. JSON y XML son los principales formatos de marcado utilizados para estructurar y transportar estos datos.
+                        </p>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card card-concept border-success shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-prima">JSON (JavaScript Object Notation)</h6>
+                                        <p class="small">
+                                            Es el formato más popular hoy en día debido a su ligereza, facilidad de lectura y su similitud con la sintaxis de objetos de JavaScript.
+                                        </p>
+                                        <pre><code class="language-json">{
+  "id": 1,
+  "sabor": "Vainilla",
+  "stock": 15
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card card-concept border-success shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-prima">XML (Extensible Markup Language)</h6>
+                                        <p class="small">
+                                            Fue el estándar dominante. Utiliza etiquetas definidas por el usuario para estructurar los datos, haciéndolo más "verboso" que JSON.
+                                        </p>
+                                        <pre><code class="language-xml">&lt;helado&gt;
+  &lt;id&gt;1&lt;/id&gt;
+  &lt;sabor&gt;Vainilla&lt;/sabor&gt;
+  &lt;stock&gt;15&lt;/stock&gt;
+&lt;/helado&gt;</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">Documento Original PDF</p>
+                            <a href="../assets/documentos/Tema 2.7 Ariel Natanael Moo.pdf" download class="btn btn-dark btn-lg">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_7_5.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Video 2.7.5)</strong>
+                </a>
+                
+                <a href="../unidad3/unidad3.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente  (UNIDAD 3) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

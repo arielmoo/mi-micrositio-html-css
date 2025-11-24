@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación 1.4.3: Clasificación de Patrones de Diseño | Células Plenum</title>
+    <meta name="description" content="Clasificación de los patrones de diseño en Creacionales, Estructurales y de Comportamiento. Soluciones probadas a problemas recurrentes.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/estilos.css"> 
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 1: Inducción al Programa Células Plenum</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 1.4: Patrones de Diseño</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad2/unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Documentación 1.4.3 - Clasificación de Patrones de Diseño</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Definición y Concepto</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Rol y Beneficios</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Patrones vs. Estilos</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion4">4. Clasificación Principal</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#descarga">5. Descarga del Documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        <h4 class="text-secondary mt-0 border-bottom pb-2" id="seccion1">1. Definición y Concepto de Patrones</h4>
+                        
+                        <div class="alert alert-info" role="alert">
+                            <h5 class="alert-heading">¿Qué es un Patrón de Diseño?</h5>
+                            <p class="mb-0">
+                                Es una <strong>solución probada a un problema recurrente de diseño</strong>. No es una idea improvisada; ha funcionado en decenas o cientos de proyectos reales.
+                            </p>
+                        </div>
+                        
+                        <p class="lead">
+                            Los patrones resuelven problemas que aparecen constantemente en distintos sistemas (ej: garantizar una única instancia de una clase con el patrón Singleton, o notificar cambios automáticamente con el patrón Observer).
+                        </p>
+                        
+                        <h5 class="text-primary mt-4">Independencia Tecnológica:</h5>
+                        <p>
+                            Los patrones de diseño son <strong>conceptuales</strong> y no dependen de un lenguaje de programación específico (Java, Python, C++). Describen la estructura y el comportamiento de las partes, no la codificación línea por línea.
+                        </p>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Rol y Beneficios de los Patrones</h4>
+                        
+                        <p>
+                            Los patrones de diseño funcionan como <strong>recetas o plantillas</strong> para organizar el software, haciendo que el sistema sea más claro, mantenible y adaptable.
+                        </p>
+
+                        <div class="row text-center g-3 mb-5">
+                            <div class="col-md-3">
+                                <div class="p-3 bg-success text-white rounded shadow-sm h-100 d-inline-block w-100 p-3">Ahorro de Tiempo</div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-success text-white rounded shadow-sm">Mejor Calidad del Software</div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-success text-white rounded shadow-sm">Lenguaje Común entre Desarrolladores</div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-success text-white rounded shadow-sm h-100 d-inline-block w-100 p-3">Estandarización</div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Patrones de Diseño vs. Estilos Arquitectónicos</h4>
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-lg-6">
+                                <div class="card h-100 border-primary">
+                                    <div class="card-header bg-primary text-white">Patrones de Diseño</div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">Se aplican a <strong>problemas concretos y localizados</strong>.</li>
+                                            <li class="list-group-item">Trabajan a nivel de <strong>clases, objetos y módulos</strong>.</li>
+                                            <li class="list-group-item">Son <strong>fragmentos reutilizables</strong> de diseño.</li>
+                                            <li class="list-group-item"><strong>Ejemplos:</strong> Singleton, Observer, Composite.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card h-100 border-info">
+                                    <div class="card-header bg-info text-white">Estilos Arquitectónicos</div>
+                                    <div class="card-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">Se aplican al <strong>sistema completo</strong>.</li>
+                                            <li class="list-group-item">Definen la <strong>organización general</strong> del software.</li>
+                                            <li class="list-group-item">Establecen cómo se <strong>estructura todo el proyecto</strong>.</li>
+                                            <li class="list-group-item"><strong>Ejemplos:</strong> MVC, MVP, MVVM.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion4">4. Clasificación de los Patrones de Diseño</h4>
+                        
+                        <p class="lead mb-4">
+                            Los patrones se clasifican en tres grandes categorías según el tipo de problema que resuelven:
+                        </p>
+
+                        <div class="row g-4 mb-5">
+                            
+                            <div class="col-lg-4">
+                                <div class="card h-100 border-success">
+                                    <div class="card-header bg-success text-white text-center">Patrones Creacionales</div>
+                                    <div class="card-body">
+                                        <p>Se centran en la forma de <strong>crear objetos</strong>. Resuelven el problema de cómo crear instancias de clases de manera flexible, evitando dependencias rígidas.</p>
+                                        <h6 class="text-success mt-3">Ejemplos:</h6>
+                                        <ul class="list-unstyled ">
+                                            <li><span class="badge bg-success fs-6 m-1">Singleton</span></li>
+                                            <li><span class="badge bg-success fs-6 m-1">Factory Method</span></li>
+                                            <li><span class="badge bg-success fs-6 m-1">Abstract Factory</span></li>
+                                            <li><span class="badge bg-success fs-6 m-1">Builder</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="card h-100 border-warning">
+                                    <div class="card-header bg-warning text-dark text-center">Patrones Estructurales</div>
+                                    <div class="card-body">
+                                        <p>Se enfocan en la <strong>composición de clases y objetos</strong>. Resuelven cómo organizar y relacionar componentes para que el sistema sea más robusto y reutilizable.</p>
+                                        <h6 class="text-warning mt-3">Ejemplos:</h6>
+                                        <ul class="list-unstyled ">
+                                            <li><span class="badge bg-warning text-dark fs-6 m-1">Adapter</span></li>
+                                            <li><span class="badge bg-warning text-dark fs-6 m-1">Composite</span></li>
+                                            <li><span class="badge bg-warning text-dark fs-6 m-1">Decorator</span></li>
+                                            <li><span class="badge bg-warning text-dark fs-6 m-1">Facade</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="card h-100 border-danger">
+                                    <div class="card-header bg-danger text-white text-center">Patrones de Comportamiento</div>
+                                    <div class="card-body">
+                                        <p>Se enfocan en la <strong>interacción y comunicación entre objetos</strong>. Resuelven cómo lograr que distintos objetos colaboren sin acoplamiento excesivo.</p>
+                                        <h6 class="text-danger mt-3">Ejemplos:</h6>
+                                        <ul class="list-unstyled small ">
+                                            <li><span class="badge bg-danger fs-6 m-1">Observer</span></li>
+                                            <li><span class="badge bg-danger fs-6 m-1">Strategy</span></li>
+                                            <li><span class="badge bg-danger fs-6 m-1">Command</span></li>
+                                            <li><span class="badge bg-danger fs-6 m-1">State</span></li>
+                                        </ul>       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">5. Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">¿Quieres la versión PDF original?</p>
+                            <a href="../assets/documentos/Actividad 1.4 Ariel Natanael Moo May.pdf" download class="btn btn-dark btn-lg">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                            
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video1_4_2.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Video 1.4.2)</strong>
+                </a>
+                
+                <a href="../unidad2/unidad2.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente Unidad (Unidad 2) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

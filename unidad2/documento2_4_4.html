@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación 2.4: Laboratorio de Triggers | Células Plenum</title>
+    <meta name="description" content="Laboratorio práctico de Triggers SQL (Disparadores) con ejemplos de After Insert, After Update y After Delete para la automatización de la base de datos.">
+
+    <!--  Enlace a Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+</head>
+<body>
+
+    <!--  ENCABEZADO PRINCIPAL -->
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-primary">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 2.4: Automatización y Funciones de BD</h2>
+    </header>
+
+    <!--  BARRA DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!--  CONTENIDO PRINCIPAL -->
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Documentación 2.4.4 - Laboratorio de Triggers SQL</h3>
+
+            <div class="row g-4">
+                <!--  ÍNDICE -->
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li><a class="nav-link text-primary" href="#seccion1">1. Definición y Uso</a></li>
+                                    <li><a class="nav-link text-primary" href="#seccion2">2. Disminución de Stock (AFTER INSERT)</a></li>
+                                    <li><a class="nav-link text-primary" href="#seccion3">3. Registro de Movimiento Económico (AFTER UPDATE)</a></li>
+                                    <li><a class="nav-link text-primary" href="#seccion4">4. Bitácora de Eliminación (AFTER DELETE)</a></li>
+                                    <li><a class="nav-link text-primary" href="#descarga">5. Descarga del Documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  CONTENIDO -->
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded">
+
+                        <!--  SECCIÓN 1 -->
+                        <h4 id="seccion1" class="text-secondary mt-0 border-bottom pb-2">
+                            1. Definición y Principios de los Triggers (Disparadores)
+                        </h4>
+
+                        <div class="alert alert-info">
+                            <h5 class="alert-heading">Definición de Trigger</h5>
+                            <p>
+                                Un Trigger (Disparador) es un objeto de la base de datos que se ejecuta automáticamente
+                                en respuesta a eventos de manipulación de datos (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).
+                                Permiten automatizar reglas de negocio y mantener la integridad de los datos.
+                            </p>
+                        </div>
+
+                        <h6 class="text-primary mt-4">Puntos Clave:</h6>
+                        <ul class="list-group list-group-flush mb-5 small">
+                            <li class="list-group-item"><strong>Automatización:</strong> Se ejecutan automáticamente, sin invocación manual.</li>
+                            <li class="list-group-item"><strong>Control de Negocio:</strong> Implementan lógica de negocio compleja, como disminuir stock o registrar cambios.</li>
+                            <li class="list-group-item"><strong>Tipos:</strong> Se activan <code>BEFORE</code> o <code>AFTER</code> de operaciones DML.</li>
+                        </ul>
+
+                        <!--  SECCIÓN 2 -->
+                        <h4 id="seccion2" class="text-secondary mt-5 border-bottom pb-2">
+                            2. Trigger: Disminución de Stock (AFTER INSERT)
+                        </h4>
+
+                        <p class="lead small">
+                            Este trigger se activa después de insertar un registro en <strong>Detalle_Reparacion</strong>.
+                            Su función es <strong>disminuir automáticamente el stock</strong> del repuesto utilizado.
+                        </p>
+
+                        <div class="card mb-4 border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                Trigger: Disminuir Repuestos (AFTER INSERT)
+                            </div>
+                            <div class="card-body">
+                                <pre><code>
+CREATE TRIGGER trigger_Disminuir_Repuestos
+ON Detalle_Reparacion
+AFTER INSERT
+AS
+BEGIN
+    UPDATE R
+    SET R.Cantidad_Stock = R.Cantidad_Stock - I.Cantidad
+    FROM Repuesto R
+    INNER JOIN inserted I ON R.Id_Repuesto = I.Id_Repuesto;
+END;
+                                </code></pre>
+
+                                <button class="btn btn-outline-primary btn-sm mt-3 mb-2" 
+                                        data-bs-toggle="collapse" 
+                                        data-bs-target="#pruebaTriggerInsert">
+                                    Mostrar / Ocultar prueba de funcionamiento
+                                </button>
+
+                                <div class="collapse mt-3" id="pruebaTriggerInsert">
+                                    <h6 class="text-primary fw-bold mb-1">PRUEBA DE FUNCIONAMIENTO</h6>
+                                    <div class="text-start my-3">
+                                        <p class="fw-bold text-muted">Insertando nuevos registros para probar el trigger.</p>
+                                        <img src="../assets/imagenes/laboratorio 2.4 img 1.png" class="img-fluid rounded shadow-sm border w-75">
+                                    </div>
+                                    <div class="text-start my-3">
+                                        <p class="fw-bold text-muted">Antes de agregar los datos verificamos el stock actual.</p>
+                                        <img src="../assets/imagenes/laboratorio 2.4 img2.png" class="img-fluid rounded shadow-sm border w-50">
+                                    </div>
+                                    <div class="text-start my-3">
+                                        <p class="fw-bold text-muted">Se realiza la inserción en Detalle_Reparación.</p>
+                                        <img src="../assets/imagenes/laboratorio 2.4 img3.png" class="img-fluid rounded shadow-sm border w-75">
+                                    </div>
+                                    <div class="text-start my-3">
+                                        <p class="fw-bold text-muted">El stock disminuye automáticamente.</p>
+                                        <img src="../assets/imagenes/laboratorio 2.4 img4.png" class="img-fluid rounded shadow-sm border w-50">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--  SECCIÓN 3 -->
+                        <h4 id="seccion3" class="text-secondary mt-5 border-bottom pb-2">
+                            3. Trigger: Registro de Movimiento Económico (AFTER UPDATE)
+                        </h4>
+
+                        <p class="lead small">
+                            Este trigger se activa automáticamente cuando el estado de una orden de reparación cambia a <strong>Completado</strong>.
+                            Su función es registrar el pago correspondiente en la tabla <strong>Movimiento_Economico</strong>.
+                        </p>
+
+                        <div class="card mb-4 border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                Trigger: Movimiento Económico (AFTER UPDATE)
+                            </div>
+                            <div class="card-body">
+                                <pre><code>
+CREATE TRIGGER trg_AfterUpdateOrden
+ON Orden_Reparacion
+AFTER UPDATE
+AS
+BEGIN
+    INSERT INTO Movimiento_Economico (Id_Orden, Tipo, Fecha, Concepto, Monto)
+    SELECT i.Id_Orden, 'Ingreso', GETDATE(), 'Pago de reparación', i.Costo
+    FROM inserted i
+    INNER JOIN deleted d ON i.Id_Orden = d.Id_Orden
+    WHERE i.Estado = 'Completado' AND d.Estado <> 'Completado';
+END;
+                                </code></pre>
+
+                                <button class="btn btn-outline-primary btn-sm mt-3 mb-2" 
+                                        data-bs-toggle="collapse" 
+                                        data-bs-target="#pruebaTriggerUpdate">
+                                    Mostrar / Ocultar prueba de funcionamiento
+                                </button>
+
+                                <div class="collapse mt-3" id="pruebaTriggerUpdate">
+                                    <h6 class="text-primary fw-bold mb-1">PRUEBA DE FUNCIONAMIENTO</h6>
+                                    <p class="fw-bold text-muted">Se verifica la tabla Movimiento_Economico antes y después del cambio de estado.</p>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img5.png" class="img-fluid rounded shadow-sm border w-75">
+                                    <pre><code>
+UPDATE Orden_Reparacion
+SET Estado = 'Completado'
+WHERE Id_Orden = 65;
+                                    </code></pre>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img6.png" class="img-fluid rounded shadow-sm border w-50">
+                                    <p class="fw-bold text-muted mt-3">El nuevo registro aparece en Movimiento_Economico.</p>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img7.png" class="img-fluid rounded shadow-sm border w-50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--  SECCIÓN 4 -->
+                        <h4 id="seccion4" class="text-secondary mt-5 border-bottom pb-2">
+                            4. Trigger: Bitácora de Eliminación (AFTER DELETE)
+                        </h4>
+
+                        <p class="lead small">
+                            Este trigger se activa automáticamente después de que se elimina un registro
+                            en <strong>Orden_Reparacion</strong>, y guarda una copia en la tabla <strong>Bitácora</strong>.
+                        </p>
+
+                        <div class="card mb-4 border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                Trigger: Bitácora (AFTER DELETE)
+                            </div>
+                            <div class="card-body">
+                                <pre><code>
+CREATE TRIGGER trg_AfterDeleteOrden
+ON Orden_Reparacion
+AFTER DELETE
+AS
+BEGIN
+    INSERT INTO Bitacora (Id_Orden, Id_Equipo, Id_Empleado, Fecha_Entrada,
+                          Fecha_Salida, Descripcion_Falla, Estado, Costo)
+    SELECT Id_Orden, Id_Equipo, Id_Empleado, Fecha_Entrada,
+           Fecha_Salida, Descripcion_Falla, Estado, Costo
+    FROM deleted;
+END;
+                                </code></pre>
+
+                                <button class="btn btn-outline-primary btn-sm mt-3 mb-2" 
+                                        data-bs-toggle="collapse" 
+                                        data-bs-target="#pruebaTriggerDelete">
+                                    Mostrar / Ocultar prueba de funcionamiento
+                                </button>
+
+                                <div class="collapse mt-3" id="pruebaTriggerDelete">
+                                    <h6 class="text-primary fw-bold mb-1">PRUEBA DE FUNCIONAMIENTO</h6>
+                                    <p class="fw-bold text-muted">La tabla Bitácora está inicialmente vacía.</p>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img8.png" class="img-fluid rounded shadow-sm border w-75">
+                                    <p class="fw-bold text-muted mt-3">Se elimina el registro con Id=66.</p>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img9.png" class="img-fluid rounded shadow-sm border w-75">
+                                    <pre><code>
+DELETE FROM Orden_Reparacion
+WHERE Id_Orden = 66;
+                                    </code></pre>
+                                    <p class="fw-bold text-muted mt-3">El registro aparece correctamente en Bitácora.</p>
+                                    <img src="../assets/imagenes/laboratorio 2.4 img10.png" class="img-fluid rounded shadow-sm border w-75">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--  SECCIÓN 5 -->
+                        <hr class="my-5">
+                        <h4 id="descarga" class="text-secondary mt-5 border-bottom pb-2">
+                            5. Descarga del Documento Original
+                        </h4>
+
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">¿Quieres la versión PDF original?</p>
+                            <a href="../assets/documentos/Actividad 2.4 Triggers Ariel NatanaelMoo May.pdf" download class="btn btn-dark btn-lg">
+                                Descargar PDF Original
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!--  PIE DE PÁGINA -->
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_4_3.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (video 2.4.3)</strong>
+                </a>
+                
+                <a href="video2_5_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (Doc 2.5.1 - Tema 5: programación orientada a objetos) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+
+
+    <!--  Script Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+</body>
+</html>

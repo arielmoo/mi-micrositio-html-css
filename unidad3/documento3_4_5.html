@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación 3.4.5: Laboratorio de Bootstrap | Células Plenum</title>
+    <meta name="description" content="Evidencias del Laboratorio 3.4 sobre la integración de Bootstrap para diseño responsivo, maquetación avanzada y uso de componentes.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    </head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <header class="container-fluid bg-light p-3 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-success">UNIDAD 3: Frontend y Desarrollo Web</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 3.4: Bootstrap</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad2/unidad2.html">UNIDAD 2</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../unidad3/unidad3.html">UNIDAD 3</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">
+                📘 Documentación 3.4.5 - Laboratorio de Integración de Bootstrap
+            </h3>
+
+            <div class="row g-4">
+                
+                <aside class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 90px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido de la Página</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#integracion">1. Integración de Bootstrap (CDN)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#grid">2. Diseño y Estructura (Sistema de Grid)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#componentes">3. Componentes y Estilización</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#gestion">4. Gestión de Contenido y Maquetación</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                
+                <section class="col-lg-9">
+                    <p class="lead text-secondary">
+                        El Laboratorio 3.4 se centró en incorporar **Bootstrap 5.3.8** al micrositio, lo que permitió refinar la **maquetación** y la **interactividad** con un enfoque en el diseño responsivo, reemplazando la necesidad de escribir CSS y JavaScript para elementos comunes.
+                    </p>
+
+                    <h4 class="mt-5 mb-3 text-success" id="integracion">1. Integración de Bootstrap (CDN)</h4>
+                    [cite_start]<p>Para este proyecto, se utilizó la versión **Bootstrap 5.3.8** a través de su CDN oficial[cite: 1307]. [cite_start]Esto permite cargar el *framework* directamente desde la red sin necesidad de instalar archivos locales, asegurando compatibilidad con los componentes más recientes[cite: 1308].</p>
+                    
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            Integración del CDN y CSS Propio
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  
+  <code class="text-warning">&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/.../bootstrap.min.css" rel="stylesheet" &gt;</code>
+  <code class="text-warning">&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/.../bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code>
+  
+  &lt;link rel="stylesheet" href="assets/css/estilosintentol.css"&gt;
+  &lt;title>Ruta de Aprendizaje Células Plenum | Fundamentos de bootstrap&lt;/title&gt;
+&lt;/head&gt;</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="grid">2. Diseño y Estructura (Sistema de Grid)</h4>
+                    [cite_start]<p>La estructura de **grid** de Bootstrap se utilizó para organizar el contenido de manera **responsiva**[cite: 1318]. [cite_start]El uso de `.row` y `.col-lg-*` permitió la maquetación avanzada de videos, tarjetas, documentos y la navegación lateral[cite: 1310, 1319].</p>
+
+                    <div class="card border-secondary mb-4">
+                        <div class="card-header bg-secondary text-white">
+                            Ejemplo de Maquetación con Grid
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted">Ejemplo utilizado para la estructura principal y el menú lateral *sticky*:</p>
+                            <pre class="bg-dark text-white p-3 rounded">
+&lt;div class="row g-4"&gt;
+  &lt;!-- MENÚ LATERAL (3 columnas en lg) --&gt;
+  <code class="text-info">&lt;aside class="col-lg-3 d-none d-lg-block"&gt;</code>
+    ... Contenido del Sidebar ...
+  &lt;/aside&gt;
+  
+  &lt;!-- CONTENIDO PRINCIPAL (9 columnas en lg) --&gt;
+  <code class="text-info">&lt;section class="col-lg-9"&gt;</code>
+    ... Contenido del Documento ...
+  &lt;/section&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="componentes">3. Componentes y Estilización</h4>
+                    [cite_start]<p>Se implementaron componentes fundamentales de Bootstrap como **Navbars**, **Cards**, **Buttons** y **Alerts**[cite: 1333]. [cite_start]Esto redujo significativamente el tiempo de desarrollo y la necesidad de escribir CSS o JavaScript personalizado para elementos interactivos y visuales[cite: 1334, 1336].</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="fw-bold">Barra de Navegación (`Navbar`)</p>
+                            <pre class="bg-dark text-white p-2 rounded small">
+<code class="text-warning">&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;</code>
+  &lt;div class="container-fluid"&gt;
+    &lt;button class="navbar-toggler"...&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    ...
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="fw-bold">Tarjeta y Botón (`Card`, `Button`)</p>
+                            <pre class="bg-dark text-white p-2 rounded small">
+&lt;div class="card h-100 shadow-sm"&gt;
+  &lt;div class="card-header bg-primary text-white"&gt;...&lt;/div&gt;
+  &lt;div class="card-body"&gt;...&lt;/div&gt;
+  <code class="text-warning">&lt;div class="card-footer"&gt;</code>
+    <code class="text-info">&lt;a href="..." class="btn btn-dark w-100"&gt;</code>
+      Ver Tema Completo
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-3 fw-bold">Alerta (`Alert`)</p>
+                    <div class="card border-success mb-4">
+                        <div class="card-header bg-success text-white">
+                            Uso del componente `Alert`
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted">Ejemplo de uso para resaltar definiciones importantes:</p>
+                            <pre class="bg-dark text-white p-3 rounded">
+<code class="text-warning">&lt;div class="alert alert-info"&gt;</code>
+  &lt;h4 class="alert-heading"&gt;¿Qué es la Ingeniería en Software?&lt;/h4&gt;
+  &lt;p&gt;Es una disciplina cuyo propósito es el &lt;strong&gt;desarrollo...&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="gestion">4. Gestión de Contenido y Maquetación Final</h4>
+                    [cite_start]<p>La información original de los documentos PDF fue transformada y maquetada en páginas HTML utilizando la estructura y estilos de Bootstrap[cite: 1366, 1367]. [cite_start]Este proceso mejoró significativamente su presentación, legibilidad y accesibilidad en línea[cite: 1370].</p>
+
+                    <h5 class="mt-4 text-primary">Comparativa Visual: Antes (CSS Nativo) vs. Después (Bootstrap)</h5>
+                    
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <p class="text-center fw-bold">ANTES (Laboratorio 3.3 - CSS Nativo)</p>
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body p-0">
+                                    <div class="bg-light p-5 text-muted">
+                                                                            </div>
+                                    [cite_start]<p class="small text-muted p-2 text-center mb-0">La versión CSS-only tenía un diseño fijo que podía presentar problemas de alineación en diferentes pantallas[cite: 1373].</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <p class="text-center fw-bold">DESPUÉS (Laboratorio 3.4 - Bootstrap)</p>
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body p-0">
+                                    <div class="bg-dark p-5 text-muted">
+                                                                            </div>
+                                    [cite_start]<p class="small text-muted p-2 text-center mb-0">La integración de Bootstrap optimizó la presentación, mejorando la distribución de tarjetas y la responsividad[cite: 1389].</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </section>
+                
+            </div> </main>
+    </div> <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="documento3_3_3.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Documentación 3.3.3)</strong>
+                </a>
+                
+                <a href="../unidad4/unidad4.html" class="btn btn-info">
+                    <strong class="text-white">Siguiente Unidad (Unidad 4) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

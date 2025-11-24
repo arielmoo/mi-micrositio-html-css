@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación 2.3.1: Laboratorio de Consultas SQL | Células Plenum</title>
+    <meta name="description" content="Laboratorio práctico de consultas SQL fundamentales e intermedias: SELECT, JOIN, GROUP BY, UNION y Subconsultas.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 2.3: Consultas y Manipulación de Datos SQL</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Documentación 2.3.3 - Laboratorio Práctico de Consultas SQL</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Sentencias (11)</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. Consulta con SELECT</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. Consulta con BETWEEN</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Consulta con LIKE</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion4">4. Consulta con IN</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion5">5. Consulta con MAX</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion6">6. Consulta con HAVING</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion7">7. Consulta con LEFT JOIN</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion8">8. Consulta con RIGHT JOIN</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion9">9. Consulta con UNION</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion10">10. SUBCONSULTA (promedio)</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#descarga">11. Descarga del documento</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        <div class="alert alert-info" role="alert">
+                            <h5 class="alert-heading">¿Qué es SQL?</h5>
+                            <p class="mb-0">SQL (Lenguaje de Consulta Estructurada) es un lenguaje de programación estándar utilizado para 
+                                gestionar y manipular bases de datos relacionales, ademáermite a los usuarios recuperar, insertar, actualizar 
+                                y eliminar datos, además de crear y modificar la estructura de las bases de datos. 
+                            </p>
+                        </div>
+                        
+                        <div class="alert alert-success" role="alert">
+                            <h5 class="alert-heading">Funciones principales de SQL</h5>
+                                <ul class="mt-2 mb-0">
+                                    <li><strong>Acceder y recuperar datos:</strong>  Permite buscar y extraer información específica de las bases de datos.</li>
+                                    <li><strong>Manipular datos:</strong>  Se utiliza para añadir nuevos registros, modificar datos existentes y eliminar información.</li>
+                                    <li><strong>Administrar bases de datos:</strong>  Sirve para crear, modificar y eliminar tablas, así como para optimizar el rendimiento de la base de datos.</li>
+                                    <li><strong>Interactuar con bases de datos relacionales:</strong>  Es el lenguaje estándar para sistemas de gestión de bases de datos como Microsoft SQL Server, MySQL, PostgreSQL y Oracle. </li>
+                                </ul>
+                        </div>
+                        
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion1">1. Consulta con  SELECT</h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> SELECT con relación por clave primaria y foránea (sin JOIN). </li>
+                                <li><strong>Uso en mi base:</strong>  Relacioné clientes con los equipos que trajeron al taller.</li>
+                                <li><strong>Utilidad real:</strong>  Permite saber qué equipo pertenece a cada cliente, útil para dar seguimiento rápido a quién trajo un celular, computadora o cualquier aparato</li>
+                            </ul>
+                        </p>
+                        
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>SELECT
+    c.Nombre_Cliente,
+    c.ApellidoP_Cliente,
+    e.Marca,
+    e.Modelo
+FROM Cliente c, Equipo e
+WHstrongc.Id_Cliente = e.Id_Cliente;</code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO (Fragmento)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr>
+                                                <th>Nombre_Cliente</th>
+                                                <th>ApellidoP_Cliente</th>
+                                                <th>Marca</th>
+                                                <th>Modelo</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Juan</td>
+                                                <td>Pérez</td><td>Dell</td><td>Inspiron 15</td></tr> 
+                                            <tr><td>María</td><td>López</td><td>Apple</td><td>MacBook Air</td></tr> 
+                                            <tr><td>Carlos</td><td>Ramirez</td><td>Lenovo</td><td>ThinkPad X1</td></tr> 
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Consulta con BETTWEEN</h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> BETWEEN filtra datos dentro de un rango. </li>
+                                <li><strong>Uso en mi base:</strong> Busqué reparaciones con costo entre 800 y 1000 pesos.</li>
+                                <li><strong>Utilidad real:</strong> Sirve para revisar qué servicios tienen precios intermedios,útil para análisis de mercado o definir promociones.</li>
+                            </ul>
+                        </p>
+
+                        <div class="card mb-2 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT * FROM Orden_Reparacion
+WHERE Costo BETWEEN 800.00 AND 1000.00;
+                                </code></pre>
+                                <h6 class="text-primary small mb-1 mt-1">RESULTADO (Fragmento)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary text-center">
+                                            <tr>
+                                                <th>Id_Orden</th>
+                                                <th>Id_Equipo</th>
+                                                <th>Id_Empleado</th>
+                                                <th>Fecha_Entrada</th>
+                                                <th>Fecha_Salida</th>
+                                                <th>Descripcion_Falla</th>
+                                                <th>Estado</th>
+                                                <th>Costo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center">
+                                            <tr>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>1</td>
+                                                <td>2025-09-01</td>
+                                                <td>2025-09-03</td>
+                                                <td>Pantalla rota</td>
+                                                <td>Completado</td>
+                                                <td>850.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6</td>
+                                                <td>6</td>
+                                                <td>1</td>
+                                                <td>2025-09-02</td>
+                                                <td>NULL</td>
+                                                <td>No enciende</td>
+                                                <td>Pendiente</td>
+                                                <td>950.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>11</td>
+                                                <td>11</td>
+                                                <td>1</td>
+                                                <td>2025-09-03</td>
+                                                <td>NULL</td>
+                                                <td>Pantalla con líneas</td>
+                                                <td>Pendiente</td>
+                                                <td>1000.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>15</td>
+                                                <td>15</td>
+                                                <td>5</td>
+                                                <td>2025-09-03</td>
+                                                <td>2025-09-07</td>
+                                                <td>Pantalla rota</td>
+                                                <td>Completado</td>
+                                                <td>850.00</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Consulta con LIKE</h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> LIKE busca coincidencias parciales en texto. </li>
+                                <li><strong>Uso en mi base:</strong> Localicé clientes que en su nombre tienen "Ana".</li>
+                                <li><strong>Utilidad real:</strong> Muy útil cuando un cliente no recuerda su apellido o número de cliente, pero sí da parte de su nombre.</li> </ul>
+                        </p>
+
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL </div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT Nombre_Cliente, ApellidoP_Cliente, ApellidoM_Cliente
+FROM Cliente
+WHERE Nombre_Cliente LIKE %Ana%;
+                            </code></pre>
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr><th>Nombre_Cliente</th><th>ApellidoP_Cliente</th><th>ApellidoM_Cliente</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Ana</td><td>García</td><td>Rodriguez</td></tr>
+                                            <tr><td>Adriana</td><td>Castillo</td><td>Pérez</td></tr>
+                                            <tr><td>Liliana</td><td>Rojas</td><td>Santos</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion4">4. Consulta con IN </h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> IN filtra por varios valores específicos</li>
+                                <li><strong>Uso en mi base:</strong> Consulté repuestos de marcas HP y Dell.</li>
+                                <li><strong>Utilidad real:</strong>  Permite listar rápidamente piezas de ciertas marcas cuando un cliente pide “solo repuestos de marca específica”.</li> 
+                            </ul>
+                        </p>
+
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT Nombre_Respuesto, EsOriginal, Precio_Venta
+FROM Repuesto
+WHERE Marca IN ('HP', 'DELL');
+                                </code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr><th>Nombre_Respuesto</th><th>EsOriginal</th><th>Precio_Venta</th></tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr><td>Teclado Laptop DEll</td><td>1</td><td>380.00</td></tr> 
+                                            <tr><td>Teclado Laptop HP</td><td>1</td><td>350.00</td></tr>
+                                            <tr><td>Bateria de 6 celdas DELL</td><td>1</td><td>1050.00</td></tr>
+                                            <tr><td>Bateria de 4 celdas HP</td><td>1</td><td>850.00</td></tr>
+                                            <tr><td>Fuente de laptop de 19v 65w HP/DELL</td><td>1</td><td>500.00</td></tr>
+                                            <tr><td>Pantalla de 14° para Hp</td><td>1</td><td>375.00</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion5">5. Consulta con MAX</h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> MAX obtiene el valor máximo.</li>
+                                <li><strong>Uso en mi base:</strong> Busqué el repuesto más caro.</li>
+                                <li><strong>Utilidad real:</strong> Útil para saber cuál es la pieza más costosa en inventario y calcular riesgos de inversión o seguridad (piezas más robables).</li> 
+                            </ul>
+                        </p>
+
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT Nombre_Respuesto, Precio_Venta
+FROM Repuesto
+WHERE Precio_Venta=(SELECT MAX(Precio_Venta) FROM Repuesto);
+                                </code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO </h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr><th>Nombre_Respuesto</th><th>Precio_Venta</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Tarjeta de video RTX3050</td><td>5300.00</td></tr> 
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion6">6. Consula con HAVING</h4>
+                         <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> HAVING filtra resultados de funciones de grupo.</li>
+                                <li><strong>Uso en mi base:</strong> Mostré meses donde los gastos superaron $15,000.</li>
+                                <li><strong>Utilidad real:</strong> Ayuda a detectar meses con más egresos de lo normal, útil para control financiero y detectar fugas de dinero.</li> 
+                            </ul>
+                        </p>
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT MONTH (Fecha) AS (Mes), SUM (Monto) AS Total_Gasto
+FROM Movimiento_Económico
+WHERE Tipo='Gasto'
+GROUP BY MONTH (Fecha)
+HAVIN SUM (Monto) > 15000.00;
+                                </code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr><th>Mes</th><th>Total_Gasto</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>1</td><td>17800.00</td></tr> 
+                                            <tr><td>2</td><td>21400.00</td></tr> 
+                                            <tr><td>3</td><td>23900.00</td></tr> 
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion7">7. consult con LEFT JOIN</h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> LEFT JOIN devuelve todos los de la izquierda y los que coinciden a la derecha.</li>
+                                <li><strong>Uso en mi base:</strong>  Mostrar clientes sin equipos.</li>
+                                <li><strong>Utilidad real:</strong> Ayuda a considerar archivar o eliminar datos basura para para mantener la base de datos limpia.</li> 
+                            </ul>
+                        </p>
+
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT c.Nombre_Cliente, c. ApellidoP_Cliente, eq.Tipo, eq.Modelo
+FROM Cliente c
+LEFT JOIN Equipo eq
+   ON c.Id_Cliente = eq.Id_Cliente;
+                                </code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO (Fragmento)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered table-striped align-middle small">
+                                        <thead class="table-primary">
+                                            <tr><th>Id_Empleado</th><th>Nombre_Empleado</th><th>Tipo</th><th>Modelo</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Li</td><td>Rojas</td><td>Laptop Gamer</td><td>Preadator Helios 3</td></tr> 
+                                            <tr><td>Angel</td><td>Castillo</td><td>Laptop Gamer</td><td>ROG zhepyrius g14</td></tr> 
+                                            <tr><td>silvia</td><td>Ramirez</td><td>Pc</td><td>Mac mini</td></tr> 
+                                            <tr><td>silvia</td><td>Ramirez</td><td>Pc</td><td>Aspire C27</td></tr>
+                                            <tr><td>Alex</td><td>Cauich</td><td>NULL</td><td>NULL</td></tr>
+                                            <tr><td>Juliisa</td><td>Uc</td><td>NULL</td><td>NULL</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion8">8. Consulta con RIGHT JOIN </h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> RIGHT JOIN devuelve todos los de la derecha (órdenes) aunque no haya coincidencia en empleados.</li>
+                                <li><strong>Uso en mi base:</strong> Consulté órdenes completadas y el empleado asignado.</li>
+                                <li><strong>Utilidad real:</strong> Sirve para ver qué reparaciones se finalizaron, incluso si por error no tienen un técnico asignado.</li> 
+                            </ul>
+                        </p>
+
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT e.Id_Empleado, e.Nombre_Empleado, o.Id_Orden, o.Estado
+FROM Empleado e
+RIGHT JOIN Orden_Reparacion o
+   ON e.Id_Empleado = o.Id_Empleado 
+   AND  o.Estado = 'Completado';
+                                </code></pre> 
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO </h6>
+                                                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered table-striped align-middle small">
+                                    <thead class="table-primary text-center">
+                                        <tr>
+                                            <th>Id_Empleado</th>
+                                            <th>Nombre_Empleado</th>
+                                            <th>Id_Orden</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Juan </td>
+                                            <td>1</td>
+                                            <td>Completado</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NULL</td>
+                                            <td>NULL</td>
+                                            <td>2</td>
+                                            <td>Pendiente</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Luis</td>
+                                            <td>3</td>
+                                            <td>completado</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NULL</td>
+                                            <td>NULL</td>
+                                            <td>4</td>
+                                            <td>Pendiente</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Carlos</td>
+                                            <td>5</td>
+                                            <td>Completado</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NULL</td>
+                                            <td>NULL</td>
+                                            <td>6</td>
+                                            <td>En Proceso</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Ana</td>
+                                            <td>7</td>
+                                            <td>Completado</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            </div>
+                        </div>
+                        
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion9">9. Consulta con UNION </h4> 
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> UNION une resultados de dos consultas eliminando duplicados.</li>
+                                <li><strong>Uso en mi base:</strong> Listé clientes y empleados en una sola lista de nombres.</li>
+                                <li><strong>Utilidad real:</strong> Puede servir para enviar mensajes masivos o hacer una lista general de contactos relacionados al taller.</li> 
+                            </ul>
+                        </p>
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consulta SQL</div>
+                            <div class="card-body">
+                                <pre><code>UPDATE Orden_Reparacion 
+SET Estado = 'Completado' 
+WHERE Id_Orden = 12;</code></pre>
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO (Fragmento) </h6>
+                                <div class="table-responsive">
+                                <table class="table table-sm table-bordered table-striped align-middle small">
+                                    <thead class="table-primary text-center ">
+                                        <tr>
+                                            <th>Nombre</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        <tr><td>Adriana</td></tr>
+                                        <tr><td>Alejandro</td></tr>
+                                        <tr><td>Ana</td></tr>
+                                        <tr><td>Angel</td></tr>
+                                        <tr><td>Antonio</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion10">10. Subconsulta (Promedio) </h4>
+                        <p >
+                            <ul>
+                                <li> <strong>Comando: </strong> Subconsulta dentro de WHERE.</li>
+                                <li><strong>Uso en mi base:</strong>  Mostré reparaciones cuyo costo es mayor al promedio.</li>
+                                <li><strong>Utilidad real:</strong> Ayuda a identificar las reparaciones “caras”, lo cual puede usarse para ajustar precios o dar seguimiento a casos especiales.</li> 
+                            </ul>
+                        </p>
+                        <div class="card mb-4 card-code border-primary shadow-sm">
+                            <div class="card-header bg-primary text-white">Consula SQL</div>
+                            <div class="card-body">
+                                <pre><code>
+SELECT Id_Orden, Costo
+FROM Orden_Reparacion
+WHERE Costo > (SELECT AVG(Costo) FROM Orden_Reparacion);
+                                </code></pre>
+                                <h6 class="text-primary small mb-1 mt-5">RESULTADO (Fragmento) </h6>
+                                <div class="table-responsive">
+                                <table class="table table-sm table-bordered table-striped align-middle small">
+                                    <thead class="table-primary text-center ">
+                                        <tr>
+                                            <th>Id_Orden</th>
+                                            <th>Costo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        <tr><td>1</td><td>850.00</td></tr>
+                                        <tr><td>5</td><td>1200.00</td></tr>
+                                        <tr><td>6</td><td>950.00</td></tr>
+                                        <tr><td>10</td><td>700.00</td></tr>
+                                        <tr><td>11</td><td>1000.00</td></tr>
+                                        <tr><td>15</td><td>850.00</td></tr>
+                                        <tr><td>16</td><td>1100.00</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            </div>
+                        </div>
+
+
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">11. Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">¿Quieres la versión PDF original?</p>
+                            <a href="../assets/documentos/Actividad 2.3 Ariel Natanael Moo May.pdf" download class="btn btn-dark btn-lg">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_3_2.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (video 2.3.2)</strong>
+                </a>
+                
+                <a href="video2_4_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (Video 2.4.1 - Tema 4: Triggers)  ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

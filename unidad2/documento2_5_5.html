@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación 2.5: Programación Orientada a Objetos (POO) | Células Plenum</title>
+    <meta name="description" content="Documentación completa sobre la Programación Orientada a Objetos (POO), sus paradigmas, pilares (Encapsulamiento, Abstracción, Herencia, Polimorfismo) e importancia en el desarrollo de software.">
+    
+    <!-- Enlace a Bootstrap 5.3.8 y Tailwind (asumido para claes de color) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/estilosintento1.css" rel="stylesheet">
+</head>
+<body>
+    
+    <header class="container-fluid bg-light p-4 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 2: Fundamentos de programación</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 2.5: Programación Orientada a Objetos (POO)</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad1/unidad1.html">UNIDAD 1</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="unidad2.html">UNIDAD 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../unidad3/unidad3.html">UNIDAD 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">📘 Documentación 2.5.5 - Programación Orientada a Objetos (POO)</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-3 d-none d-lg-block">
+                    <!-- Índice Fijo -->
+                    <div class="sticky-top" style="top: 20px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido POO</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion1">1. ¿Qué es un Paradigma?</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion2">2. POO: Definición e Importancia</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#seccion3">3. Pilares Fundamentales</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#abstraccion">3.1. Abstracción</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#encapsulamiento">3.2. Encapsulamiento</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#herencia">3.3. Herencia</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#polimorfismo">3.4. Polimorfismo</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <section class="document-content p-4 shadow-lg bg-white rounded"> 
+                        
+                        <!-- 1. ¿Qué es un Paradigma? -->
+                        <h4 class="text-secondary mt-0 border-bottom pb-2" id="seccion1">1. ¿Qué es un Paradigma de Programación?</h4>
+                        
+                        <div class="alert alert-success" role="alert">
+                            <p class="mb-0">
+                                Un <strong>Paradigma de Programación</strong> es un modelo o estilo que sirve como marco de referencia para organizar el código y resolver problemas de desarrollo. Determina la estructura del programa, influyendo en su modularidad, claridad, mantenimiento y eficiencia.
+                            </p>
+                        </div>
+                        
+                        <h6 class="text-primary mt-4">Ejemplos de Paradigmas:</h6>
+                        <ul class="list-group list-group-flush mb-5">
+                            <li class="list-group-item"><strong>Imperativo:</strong> Centrado en cómo cambiar el estado del programa (paso a paso).</li>
+                            <li class="list-group-item"><strong>Funcional:</strong> Centrado en la evaluación de funciones matemáticas, evitando el cambio de estado (inmutabilidad).</li>
+                            <li class="list-group-item"><strong>Orientado a Objetos (POO):</strong> Centrado en objetos que interactúan entre sí.</li>
+                            <li class="list-group-item"><strong>Multiparadigma:</strong> Lenguajes que soportan varios estilos (Ej. Python, JavaScript).</li>
+                        </ul>
+
+                        <!-- 2. POO: Definición e Importancia -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion2">2. Programación Orientada a Objetos (POO)</h4>
+                        <p >
+                            La POO es un paradigma que organiza el código en torno a <strong>Objetos</strong> en lugar de funciones y lógica, modelando entidades del mundo real (como un cliente, una orden o un equipo). 
+                        </p>
+                        
+                        <div class="card mb-4 card-concept border-success shadow-sm">
+                            <div class="card-header bg-success text-white">Conceptos Centrales</div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush ">
+                                    <li class="list-group-item">
+                                        <strong>Clase:</strong> Plantilla o molde para crear objetos (Ej. Clase `Equipo`).
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Objeto:</strong> Instancia de una clase, una entidad concreta que combina datos (`Marca`, `Modelo`) y comportamiento (`Reparar()`).
+                                    </li>
+                                </ul>
+                                <h6 class="text-success  mt-3">Importancia de la POO:</h6>
+                                <p class=" mb-0">
+                                    Promueve la reutilización de código, facilita el mantenimiento, mejora la claridad y permite que el código sea más flexible y escalable para adaptarse a grandes sistemas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Pilares Fundamentales (4) -->
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="seccion3">3. Pilares de la Programación Orientada a Objetos</h4>
+                        <p >Los cuatro pilares son la base de la POO, permitiendo crear sistemas robustos y bien estructurados.</p>
+
+                        <!-- 3.1. Abstracción -->
+                        <div class="card mb-4 card-concept border-primary shadow-sm" id="abstraccion">
+                            <div class="card-header bg-primary text-white">3.1. Abstracción</div>
+                            <div class="card-body">
+                                <p >
+                                    La abstracción se enfoca en mostrar solo la información relevante de un objeto y ocultar los detalles internos complejos. Es la capacidad de
+                                    crear una clase que representa la esencia de un objeto del mundo real. 
+                                    <strong>Representar lo esencial de algo, ignorando lo irrelevante.</strong> 
+                                </p>
+                                <h6 class="text-primary fw-bold mt-3">Ejemplo de abstracción:</h6>
+                                <p class=" mb-0">
+                                    Por ejemplo teniendo un taller reparaciones, para el Cliente, elegimos incluir únicamente la información esencial 
+                                    para el negocio, como el nombre, apellidos y teléfono, mientras omitimos detalles irrelevantes
+                                </p>
+                                <div class="d-flex justify-content-around">
+                                
+                                    <ul class="list-unstyled text-start mt-4"> 
+                                        <p class="fw-bold text-success">Aceptar</p>
+                                        <li><code class="text-success">Nombre</code> </li>
+                                        <li><code class="text-success">Apellidos</code> </li>
+                                        <li><code class="text-success">Telefono</code> </li>
+                                        <li><code class="text-success">Correo</code> </li>
+                                    </ul>
+                                
+                                    <ul class="list-unstyled text-start mt-3"> 
+                                        <p class="fw-bold text-danger">Omitir</p>
+                                        <li><code class="text-danger">color de pelo</code></li>
+                                        <li><code class="text-danger">curp</code></li>
+                                        <li><code class="text-danger">talla de pie</code></li>
+                                        <li><code class="text-danger">altura</code></li>
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3.2. Encapsulamiento -->
+                        <div class="card mb-4 card-concept border-success shadow-sm" id="encapsulamiento">
+                            <div class="card-header bg-success text-white">3.2 Encapsulamiento</div>
+                            <div class="card-body">
+                                <p >El encapsulamiento es el proceso de agrupar los atributos y métodos, esto protege la integridad de
+                                    los datos, ya que no se puede acceder a ellos directamente desde fuera del objeto, si no a través de los métodos públicos que el objeto proporciona.
+                                    <strong>Se logra con modificadores de acceso (private, public, protected).</strong> 
+                                </p>
+                                <h6 class="text-success fw-bold mt-3">Ejemplo de encapsulamiento:</h6>
+                                <p class=" mb-0">
+                                    El salario no debería ser visible para todos, solo para el área de contabilidad o administradores, encapsular protege datos sensibles como el salario, evitando
+                                    accesos no autorizados y manteniendo la seguridad.
+                                </p>
+                                <div class="d-flex justify-content-around">
+                                
+                                    <ul class="list-unstyled text-start mt-3"> 
+                                        <p class="fw-bold text-success">Atributos del empleado</p>
+                                        <li><code class="text-success">+ Nombre_Empleado: String</code> </li>
+                                        <li><code class="text-success">+ Rol: String</code> </li>
+                                        <li><code class="text-success">+ Telefono: Int</code> </li>
+                                        <li><code class="text-dark">- salario: Double</code> </li>
+                                    </ul>
+                                
+                                    <ul class="list-unstyled text-start mt-3"> 
+                                        <p class="fw-bold text-dark">Métodos para acceder al valor privado (Salario)</p>
+                                        <li><code class="text-dark">+ getSalario():Double</code></li>
+                                        <li><code class="text-dark">+ setSalario(salario:Double):Void</code></li>
+
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- 3.3. Herencia -->
+                        <div class="card mb-4 card-concept border-secondary shadow-sm" id="herencia">
+                            <div class="card-header bg-secondary text-white">3.3 Herencia</div>
+                            <div class="card-body">
+                                <p >Permite que una clase hija (subclase) herede <strong>propiedades y comportamientos</strong> de una clase padre (superclase). Esto promueve la <strong>reutilización de código</strong>. 
+                                </p>
+                                <h6 class="text-secondary  mt-3 fw-bold">Ejemplo de Herencia (Equipo de Taller):</h6>
+                                <p class=" mb-0">
+                                    La clase base es `Equipo` (con atributos comunes como `Marca`, `Modelo`, `Serie`). Las subclases como `Laptop` e `Impresora` heredan estos atributos y solo añaden los suyos propios:
+                                </p>
+                                <pre class="mt-3"><code>
+// Lo común se define en la clase padre
+class Equipo {
+    Marca;
+    Modelo;
+    Serie;
+}
+
+// Laptop solo añade lo específico
+class Laptop extends Equipo { 
+    Procesador;
+    TarjetaGrafica;
+    MemoriaRAM;
+}
+
+// Impresora solo añade lo específico
+class Impresora extends Equipo { 
+    TipoTinta;
+    Multifuncional;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- 3.4. Polimorfismo -->
+                        <div class="card mb-4 card-concept border-warning shadow-sm" id="polimorfismo">
+                            <div class="card-header bg-warning text-dark">3.3 Herencia</div>
+                            <div class="card-body">
+                                <p >Es la capacidad de un objeto de tomar múltiples formas, permite que un mismo método se comporte de manera diferente según el tipo de objeto que lo invoque</p>
+                                <h6 class="text-warning  mt-3 fw-bold">Ejemplo de Polimorfismo (Personajes):</h6>
+                                <p class=" mb-0">
+                                    Tenemos una clase base `Personaje` con el método `Atacar()`. Cada subclase implementa `Atacar()` de forma única:
+                                </p>
+                                <pre class="mt-3"><code>
+// Clase Base: Personaje
+abstract class Personaje {
+    abstract Atacar(); // Método abstracto
+}
+
+// Subclase 1: Guerrero
+class Guerrero extends Personaje {
+    Atacar() { 
+        return "Realiza un ataque cuerpo a cuerpo.";
+    }
+}
+
+// Subclase 2: Mago
+class Mago extends Personaje {
+    Atacar() { 
+        return "Lanza un hechizo de fuego.";
+    }
+}
+
+// Subclase 3: Arquero
+class Arquero extends Personaje {
+    Atacar() { 
+        return "Dispara flechas a distancia.";
+    }
+}
+
+// Ambos objetos llaman al mismo método Atacar(), pero con resultados distintos.
+</code></pre>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">Descarga del Documento Original</h4>
+                        <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                            <p class="h5 mb-3 text-dark">Documento Original PDF</p>
+                            <a href="../assets/documentos/Actividad 2.5 Ariel Natanael Moo May.pdf" download class="btn btn-dark btn-lg">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar PDF Original
+                            </a>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video2_5_4.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (Video 2.5.4)</strong>
+                </a>
+                
+                <a href="video2_6_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (Video 2.6.1 - Tema 6: java y mysql) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+</body>
+</html>

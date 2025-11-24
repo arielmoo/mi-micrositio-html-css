@@ -1,0 +1,56 @@
+.card-img-fixed-height {
+    height: 250px; /* Define la altura deseada, ej. 180px o 200px */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+    width: 100%; /* Asegura que ocupe todo el ancho disponible */
+}
+
+.card-img-fixed-height {
+  height: 200px;
+  object-fit: cover;
+}
+.carousel-item .card {
+  transition: transform 0.3s ease;
+}
+.carousel-item .card:hover {
+  transform: translateY(-5px);
+}
+
+.connector {
+    width: 3px;
+    height: 40px;
+    background-color: orange;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+        /* Estilo para los bloques desplegables */
+        details summary {
+            cursor: pointer;
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #0d6efd;
+            transition: background-color 0.3s;
+        }
+
+        details summary:hover {
+            background-color: #e9ecef;
+        }
+
+        details[open] summary {
+            background-color: #e2f0d9;
+            border-color: #a1c89b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; 
+        }
+
+        .document-content {
+            border-radius: 0.75rem; 
+        }
+
+

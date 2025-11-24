@@ -1,0 +1,42 @@
+
+.temario .list-unstyled a {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 1rem;
+    color: #006aff !important; 
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.temario a:visited{
+  color: #3300ff !important;
+}
+.temario a:hover {
+    color: #00c3fe !important;
+    text-decoration: underline;
+}
+
+
+.temario details {
+    background-color: #ffffff !important; 
+    border: 1px solid #333; 
+    border-radius: 0.375rem; 
+    padding: 10px; 
+    color: #000000;
+}
+
+.temario details summary {
+    background-color: #4e535d !important; 
+    color: #ffffff; 
+    padding: 10px;
+    border-radius: 0.375rem; 
+    cursor: pointer;
+    margin: -10px -10px 10px -10px; 
+}
+.temario details summary:hover {
+    background-color: #81868e !important;
+}
+
+.temario details summary .text-primary {
+    color: #ffffff !important;
+}
+

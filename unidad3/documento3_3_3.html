@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación 3.3.3: Laboratorio de CSS | Células Plenum</title>
+    <meta name="description" content="Evidencias del Laboratorio 3.3 sobre la aplicación de estilos CSS para maquetación y diseño, sin utilizar frameworks como Bootstrap.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <header class="container-fluid bg-light p-3 border-bottom text-center">
+        <h1 class="h1 mb-0 fw-bold text-prima">UNIDAD 3: Frontend y Desarrollo Web</h1>
+        <h2 class="h4 text-secondary mt-2">Tema 3.3: CSS</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad1/unidad1.html">UNIDAD 1</a> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../unidad2/unidad2.html">UNIDAD 2</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../unidad3/unidad3.html">UNIDAD 3</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container my-5">
+        <main>
+            <h3 class="text-primary mb-4 border-bottom pb-2">
+                📘 Documentación 3.3.3 - Evidencias del Laboratorio de CSS
+            </h3>
+
+            <div class="row g-4">
+                
+                <aside class="col-lg-3 d-none d-lg-block">
+                    <div class="sticky-top" style="top: 90px;">
+                        <div class="card p-3 shadow-sm bg-light">
+                            <h5 class="card-title text-secondary border-bottom pb-2">Contenido de la Página</h5>
+                            <nav id="toc">
+                                <ul class="nav flex-column small">
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#int-css">1. Integración de `styles.css`</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#header-flex">2. Maquetación del Header con Flexbox</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#tipografia">3. Tipografía y Colores Base</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#navbar-css">4. Estilo de la Navegación Principal</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#tarjetas">5. Maquetación de Tarjetas con Flex</a></li>
+                                    <li class="nav-item"><a class="nav-link text-primary" href="#recursos-css">6. Estilos para `iframes` y Recursos</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </aside>
+                
+                <section class="col-lg-9">
+                    <div class="document-content p-4 shadow-lg bg-white rounded">
+                    <p class="lead text-secondary">
+                        Este documento detalla la implementación de CSS para darle diseño y estructura al micrositio de Células Plenum, pasando de una maquetación basada en tablas HTML a un diseño controlado íntegramente por un archivo de estilos externo (`styles.css`).
+                    </p>
+
+                    <h4 class="mt-5 mb-3 text-success" id="int-css">1. Integración del Archivo de Estilos (`styles.css`)</h4>
+                    [cite_start]<p>Se aseguró el correcto vínculo del archivo de estilos general (`styles.css`) a todas las páginas del micrositio para aplicar las reglas de manera consistente[cite: 1144].</p>
+                    
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            Snippet de Código HTML
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+&lt;head&gt;
+  ...
+  &lt;link rel="stylesheet" href="../assets/css/styles.css"&gt;
+&lt;/head&gt;</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="header-flex">2. Maquetación del Encabezado con Flexbox (ANTES vs. DESPUÉS)</h4>
+                    [cite_start]<p>El cambio fundamental fue pasar de un enfoque basado en **atributos HTML** (usando tablas para la alineación) [cite: 1130-1140] [cite_start]a un diseño controlado por CSS utilizando **Flexbox**[cite: 1154]. [cite_start]Esto permite una disposición de elementos moderna y flexible[cite: 1165].</p>
+
+                    <div class="text-center mb-4 border p-3 rounded">
+                        <div class="bg-light p-5 text-muted">
+                            [Espacio para la imagen: Captura del Header con CSS, mostrando los logos alineados y el título central.]
+                        </div>
+                        <p class="text-muted small mt-2">Uso de `display: flex` y `justify-content: space-between` en la clase `.header_logos` para alinear los tres elementos (Logo 1, Título, Logo 2).</p>
+                    </div>
+
+                    <div class="card border-secondary mb-4">
+                        <div class="card-header bg-secondary text-white">
+                            Snippet de Código CSS (`.header_logos`)
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+.header_logos {
+  <span class="text-warning">display: flex;</span>
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="tipografia">3. Tipografía y Colores Base</h4>
+                    [cite_start]<p>Se establecieron las bases del diseño visual del micrositio, definiendo la tipografía base, los colores de fondo y texto, y el espaciado general, asegurando la legibilidad[cite: 1176, 1182].</p>
+
+                    <div class="card border-info mb-4">
+                        <div class="card-header bg-info text-white">
+                            Snippet de Código CSS (`body`)
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #232628;
+  color: #ffffff;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="navbar-css">4. Estilo de la Navegación Principal</h4>
+                    [cite_start]<p>Se definió el diseño de la barra de navegación para permitir moverse entre las unidades del micrositio[cite: 1207]. [cite_start]Se utilizó un color contrastante (`#eea20a`) para los enlaces y una transición para el efecto `hover`[cite: 1232, 1244].</p>
+                    
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            Snippet de Código CSS (`.nav a` y `:hover`)
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+.nav, .main-nav {
+  background-color: #343a40;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.nav a, .main-nav a {
+  color: #eea20a;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav a:hover, .main-nav a:hover {
+  color: #e5d8be;
+}</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="tarjetas">5. Maquetación de Tarjetas de Unidades con Flexbox</h4>
+                    [cite_start]<p>Se utilizó un contenedor con `display: flex` para reemplazar la maquetación anterior basada en tablas y alinear las tarjetas de las unidades de manera horizontal[cite: 1294]. [cite_start]Cada tarjeta individual (`.unidad`) utiliza `flex-basis` para ocupar un tercio del espacio[cite: 1297].</p>
+
+                    <div class="card border-secondary mb-4">
+                        <div class="card-header bg-secondary text-white">
+                            Snippet de Código CSS (`.unidades`)
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+.unidades {
+  <span class="text-warning">display: flex;</span>
+  gap: 25px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.unidad {
+  flex-basis: 33.3%;
+  flex-grow: 1;
+  background-color: #262626;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  padding: 25px;
+}</pre>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <h4 class="mt-5 mb-3 text-success" id="recursos-css">6. Estilos para `iframes` de Recursos (Videos y Documentos)</h4>
+                    
+                    <div class="card border-info mb-4">
+                        <div class="card-header bg-info text-white">
+                            Snippet de Código CSS (`.video-content iframe`)
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-dark text-white p-3 rounded">
+.video-content iframe {
+  display: block;
+  margin: 30px auto;
+  width: 90%;
+  <span class="text-warning">aspect-ratio: 16/10;</span>
+  max-width: 800px;
+}
+
+.document-content iframe {
+  width: 98%;
+  <span class="text-warning">aspect-ratio: 8/9;</span>
+  max-width: 1260px;
+}</pre>
+                        </div>
+                        
+                    </div>
+                   </div>
+                <h4 class="text-secondary mt-5 border-bottom pb-2" id="descarga">6. Descarga del Documento Original</h4>
+                <div class="text-center p-3 bg-secondary-subtle border border-secondary rounded">
+                    <p class="h5 mb-3 text-dark">¿Prefieres el documento original?</p>
+                    <a href="../assets/documentos/Laboratorio 3.3 css Ariel Natanael Moo .pdf" download class="btn btn-dark btn-lg">
+                        Descargar PDF Original
+                    </a>
+                </div>
+                </section>
+                 
+            </div> </main>
+
+
+
+
+    </div> <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-top border-secondary">
+                
+                <a href="video3_3_2.html" class="btn btn-outline-info">
+                    <strong class="text-white">⬅ Anterior (video 3.3.2)</strong>
+                </a>
+                
+                <a href="video3_4_1.html" class="btn btn-outline-info">
+                    <strong class="text-white">Siguiente (video 3.4.1 - Tema 4: bootstrap) ➡</strong>
+                </a>
+            </div>
+            
+            <p class="mb-0 text-center text-muted"><small>&copy; 2025 Células Plenum | Micrositio de Práctica bootstrap</small></p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
